@@ -1,0 +1,271 @@
+{
+  "_about": "National Weather Service alerts that cover Seattle (api.weather.gov), by the alert's event name. A weather event the contract has a title for gets it (flood watch, flood warning, wind advisory, winter storm warning, heat advisory); every other weather event is \"weather_alert\". An event that is not weather (a civil emergency message, a shelter-in-place warning and the like) is not listed, so it is counted as unmapped by its text and dropped. A child abduction emergency or a law enforcement warning is held, never shown. Events are matched ignoring capitals and extra spaces. The co-founder reads this list before Now opens.",
+  "types": {
+    "Flood Watch": {
+      "kind": "weather",
+      "title": "flood_watch"
+    },
+    "Flash Flood Watch": {
+      "kind": "weather",
+      "title": "flood_watch"
+    },
+    "Coastal Flood Watch": {
+      "kind": "weather",
+      "title": "flood_watch"
+    },
+    "Lakeshore Flood Watch": {
+      "kind": "weather",
+      "title": "flood_watch"
+    },
+    "Flood Warning": {
+      "kind": "weather",
+      "title": "flood_warning"
+    },
+    "Flash Flood Warning": {
+      "kind": "weather",
+      "title": "flood_warning"
+    },
+    "Coastal Flood Warning": {
+      "kind": "weather",
+      "title": "flood_warning"
+    },
+    "Lakeshore Flood Warning": {
+      "kind": "weather",
+      "title": "flood_warning"
+    },
+    "Wind Advisory": {
+      "kind": "weather",
+      "title": "wind_advisory"
+    },
+    "Lake Wind Advisory": {
+      "kind": "weather",
+      "title": "wind_advisory"
+    },
+    "Winter Storm Warning": {
+      "kind": "weather",
+      "title": "winter_storm_warning"
+    },
+    "Heat Advisory": {
+      "kind": "weather",
+      "title": "heat_advisory"
+    },
+    "Flood Advisory": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Flash Flood Statement": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Coastal Flood Advisory": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Lakeshore Flood Advisory": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "High Wind Watch": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "High Wind Warning": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Extreme Wind Warning": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Brisk Wind Advisory": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Gale Watch": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Gale Warning": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Storm Watch": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Storm Warning": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Small Craft Advisory": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Winter Storm Watch": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Winter Weather Advisory": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Blizzard Watch": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Blizzard Warning": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Ice Storm Warning": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Snow Squall Warning": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Freezing Rain Advisory": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Freezing Fog Advisory": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Freeze Watch": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Freeze Warning": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Hard Freeze Watch": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Hard Freeze Warning": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Frost Advisory": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Cold Weather Advisory": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Extreme Cold Watch": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Extreme Cold Warning": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Excessive Heat Watch": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Excessive Heat Warning": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Extreme Heat Watch": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Extreme Heat Warning": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Dense Fog Advisory": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Dense Smoke Advisory": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Air Quality Alert": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Air Stagnation Advisory": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Ashfall Advisory": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Ashfall Warning": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Red Flag Warning": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Fire Weather Watch": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Special Weather Statement": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Severe Thunderstorm Watch": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Severe Thunderstorm Warning": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Tornado Watch": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Tornado Warning": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Tsunami Advisory": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Tsunami Watch": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Tsunami Warning": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "High Surf Advisory": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "High Surf Warning": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Beach Hazards Statement": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Rip Current Statement": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Hydrologic Outlook": {
+      "kind": "weather",
+      "title": "weather_alert"
+    },
+    "Child Abduction Emergency": "held",
+    "Law Enforcement Warning": "held"
+  }
+}

@@ -1,0 +1,63 @@
+{
+ "_about": "Hand-kept. How the Boston Police Department's 'Crime Incident Reports' (data.boston.gov, the '2023 to Present' file of the new system) become the map's offences. `map` is the department's offence code (OFFENSE_CODE) to one of the map's crime types: an offence, or, for an offence that has kinds, one of its kinds. A row of this feed is one recorded offence of an incident (an incident with two offences has two rows). `firearm` replaces the kind when the feed's SHOOTING field says a shooting was involved. The feed records no weapon (apart from that), the kind of vehicle is stated only for motorcycles and scooters, and a residence or a business is stated for burglary: those kinds are used as the department states them, and every other offence with kinds is 'not stated'. `sexual` lists the codes the job drops whatever else is true, and `sexual_words` drops any row whose offence description holds one of those words, whatever its code is: they are never loaded and never counted in a month. Every other code is Unmapped.",
+ "source": "city-boston",
+ "city": {
+  "key": "city:boston",
+  "name": "Boston",
+  "slug": "boston",
+  "parent": "us:25025",
+  "note": "Boston, Suffolk County, Massachusetts. The Boston Police Department's own area is the city. The city's areas are in city-boston-areas.json."
+ },
+ "map": {
+  "111": "hom_oth",
+  "301": "rob",
+  "423": "agg_ns",
+  "520": "burg_home",
+  "540": "burg_oth",
+  "611": "th_pocket",
+  "612": "th_pocket",
+  "613": "th_shop",
+  "614": "th_veh",
+  "615": "th_parts",
+  "616": "th_oth",
+  "617": "th_bldg",
+  "618": "th_oth",
+  "619": "th_oth",
+  "706": "veh_oth",
+  "724": "veh_ns",
+  "727": "veh_ns",
+  "900": "arson",
+  "1001": "forg",
+  "1102": "fr_pret",
+  "1106": "fr_card",
+  "1107": "fr_imp",
+  "1108": "fr_welf",
+  "1109": "fr_wire",
+  "1201": "embz",
+  "1402": "vand",
+  "1415": "vand",
+  "1501": "weap"
+ },
+ "firearm": {
+  "111": "hom_gun",
+  "423": "agg_gun"
+ },
+ "sexual": [
+  "211", "212", "213", "222", "223", "224", "230", "231", "232", "233", "234", "235", "236", "237",
+  "241", "242", "243", "244", "251", "252", "253", "254", "261", "271",
+  "1610", "1702", "1703", "1704", "1710", "1711", "1720", "1721", "1723", "1725", "1726", "1727", "1730", "1731"
+ ],
+ "sexual_words": "\\b(RAPE|SEX|SEXUAL|INDECENT|INDECENCY|STATUTORY|INCEST|SODOM\\w*|LEWD\\w*|LASCIV\\w*|MOLEST\\w*|FONDL\\w*)\\b",
+ "sexual_why": "Boston's own list of offence codes names rape (211 to 271, by sex of the victim, attempt, force, drugging and age), statutory rape (1704), indecent assault and battery (1702, 1725 to 1727), incest (1731), 'sex offence, other' (1720), 'sexual assault investigation' (1730), a search warrant for a rape investigation (1723), open and gross lewdness and lewd speech (1710, 1711), indecent exposure (1703), failure to register as a sex offender (1721) and commercial sex trafficking (1610). The open file leaves out data that falls under Massachusetts General Laws ch. 41 s. 98F, and none of these codes is in the 36 months read on 30 Nov 2026; the drop stays so a code that appears later is never loaded. Indecent exposure, registration and trafficking are dropped too, to be safe, though they are not rape.",
+ "parts": {
+  "morning": "6 to 11",
+  "afternoon": "12 to 17",
+  "evening": "18 to 21",
+  "night": "22 to 5",
+  "not_stated": "a time of exactly midnight (the feed's sign for an unknown time: 13,602 of 250,487 rows are stamped 00:00:00 where 630 are stamped 01:00:00), or no time. The feed's time is the local wall-clock time, though it is written with a +00 zone"
+ },
+ "Unmapped": {
+  "label": "Unmapped",
+  "note": "Every other code, with its count, in the run result. Includes simple assault (801), threats (2647), harassment, drugs (1810 does not split possession from supply), disorderly conduct (the map counts arrests only), negligent manslaughter (121, 122: not murder), recoveries of stolen cars (735, 736), breaking into a vehicle (530, 531), stolen property (1300), extortion (2604) and the many calls that are not offences (sick assist, investigate person, property lost or found, motor vehicle accidents). Never loaded, never dropped silently."
+ }
+}

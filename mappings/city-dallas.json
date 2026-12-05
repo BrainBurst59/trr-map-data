@@ -1,0 +1,54 @@
+{
+ "_about": "Hand-kept. How the Dallas Police Department's 'Police Incidents' (www.dallasopendata.com, qv6i-rri7) become the map's offences. `map` is the NIBRS offence code (nibrs_code) to one of the map's crime types: an offence, or, for an offence that has kinds, one of its kinds. A row of this feed is one recorded offence (the dataset's own incident-and-offence number is unique to each row: 391,969 rows and 391,969 different numbers in the 36 months read on 30 Nov 2026), so each row is counted once; the job asks the source whether that still holds (see city-dallas.mjs) and refuses a month where it does not. The dataset also records a weapon, the kind of place and the person involved; none of them is asked for, so every offence with kinds is 'not stated'. `sexual` lists the codes the job drops whatever else is true, and `sexual_words` drops any row whose offence description holds one of those words: they are never loaded and never counted in a month. Every other code is Unmapped.",
+ "source": "city-dallas",
+ "city": {
+  "key": "city:dallas",
+  "name": "Dallas",
+  "slug": "dallas",
+  "parent": "us:48113",
+  "note": "Dallas, Texas. The city reaches into Collin, Denton, Kaufman and Rockwall counties as well as Dallas County; it is placed under Dallas County, where most of it lies. The city's areas are in city-dallas-areas.json; an incident outside them is counted as outside the city's areas and never loaded."
+ },
+ "map": {
+  "09A": "hom_oth",
+  "120": "rob",
+  "13A": "agg_ns",
+  "200": "arson",
+  "220": "burg_ns",
+  "23A": "th_pocket",
+  "23B": "th_pocket",
+  "23C": "th_shop",
+  "23D": "th_bldg",
+  "23E": "th_oth",
+  "23F": "th_veh",
+  "23G": "th_parts",
+  "23H": "th_oth",
+  "240": "veh_ns",
+  "250": "forg",
+  "26A": "fr_pret",
+  "26B": "fr_card",
+  "26C": "fr_imp",
+  "26D": "fr_welf",
+  "26E": "fr_wire",
+  "26F": "idt",
+  "26G": "fr_hack",
+  "270": "embz",
+  "290": "vand",
+  "510": "brib",
+  "520": "weap"
+ },
+ "firearm": {},
+ "sexual": ["11A", "11B", "11C", "11D", "36A", "36B", "64A"],
+ "sexual_words": "\\b(RAPE|SEX|SEXUAL|SEXUALLY|INDECENT|INDECENCY|STATUTORY|INCEST|SODOM\\w*|LEWD\\w*|LASCIV\\w*|MOLEST\\w*|FONDL\\w*)\\b",
+ "sexual_why": "NIBRS 11A to 11D (rape, sodomy, sexual assault with an object, fondling), 36A and 36B (incest and statutory rape) and 64A (human trafficking, commercial sex acts), and any row whose offence description names sex or rape. None of 11A to 11D, 36A or 36B is in the 36 months read on 30 Nov 2026, or in the whole dataset since 2014 (the department's open file does not carry them); the rows the description rule catches there are failures to register as a sex offender (written 90Z), indecent exposure (90C) and a handful of obscenity and trafficking rows, which are dropped to be safe though they are not rape. The drop stays so a code that appears later is never loaded.",
+ "parts": {
+  "morning": "6 to 11",
+  "afternoon": "12 to 17",
+  "evening": "18 to 21",
+  "night": "22 to 5",
+  "not_stated": "a time of exactly 00:00 (the feed's sign for an unknown time: 3,885 of the rows in a year are stamped 00:00 where 246 are stamped 00:01), or no time. The time is the start of the occurrence (time1)"
+ },
+ "Unmapped": {
+  "label": "Unmapped",
+  "note": "Every other code, with its count, in the run result. Includes miscellaneous reports and traffic (999), all other offences (90Z), simple assault (13B), intimidation (13C), drugs (35A, 35B: the feed does not split possession from supply here), disorderly conduct (90C: the map counts arrests only), drunk-driving (90D), trespass (90J), manslaughter by negligence (09B) and justifiable homicide (09C), kidnapping, stolen property, animal offences, gambling, extortion and rows with no code (diversion of public intoxication). Never loaded, never dropped silently."
+ }
+}

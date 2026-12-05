@@ -1,0 +1,72 @@
+{
+ "_about": "Hand-kept. How the Portland Police Bureau's 'Reported Crime Data' (the yearly offence files at portland.gov, served from Tableau Public) become the map's offences. `map` is the bureau's offence type (OffenseType, compared trimmed and without regard to capitals) to one of the map's crime types: an offence, or, for an offence that has kinds, one of its kinds. A row of this feed is one type of offence within a case: the file's OffenseCount is ignored and each row is counted once, as the file has it (there is no row number, and identical rows exist). The source is a whole file for each year, so the job reads each file twice, keeps only the seven columns named in COLUMNS (never the case number, the address, the neighbourhood, the council district or the state-plane point) and loads nothing unless the two readings are the same (see city-portland.mjs and lib/city-files.mjs). The file holds no weapon, kind of place or kind of vehicle, so every offence with kinds is 'not stated'. 169,157 rows had an occurrence date in the 35 months from December 2023 to October 2026, read on 5 Dec 2026. `sexual` lists the offence types the job drops whatever else is true, `sexual_categories` the offence categories, and `sexual_words` drops any row whose offence type or category holds one of those words: they are never loaded and never counted in a month. Every other type is Unmapped.",
+ "source": "city-portland",
+ "city": {
+  "key": "city:portland",
+  "name": "Portland",
+  "slug": "portland",
+  "parent": "us:41051",
+  "note": "Portland, Oregon. The city reaches into Washington and Clackamas counties as well as Multnomah County; it is placed under Multnomah County, where most of it lies. The city's areas are in city-portland-areas.json; an incident with a point outside them is counted as outside the city's areas and never loaded."
+ },
+ "map": {
+  "murder and non-negligent manslaughter": "hom_oth",
+  "robbery": "rob",
+  "aggravated assault": "agg_ns",
+  "arson": "arson",
+  "bribery": "brib",
+  "burglary": "burg_ns",
+  "pocket-picking": "th_pocket",
+  "purse-snatching": "th_pocket",
+  "shoplifting": "th_shop",
+  "theft from building": "th_bldg",
+  "theft from coin-operated machine or device": "th_oth",
+  "theft from motor vehicle": "th_veh",
+  "theft of motor vehicle parts or accessories": "th_parts",
+  "all other larceny": "th_oth",
+  "motor vehicle theft": "veh_ns",
+  "counterfeiting/forgery": "forg",
+  "false pretenses/swindle/confidence game": "fr_pret",
+  "credit card/atm fraud": "fr_card",
+  "impersonation": "fr_imp",
+  "welfare fraud": "fr_welf",
+  "wire fraud": "fr_wire",
+  "identity theft": "idt",
+  "hacking/computer invasion": "fr_hack",
+  "embezzlement": "embz",
+  "vandalism": "vand",
+  "weapons law violations": "weap"
+ },
+ "firearm": {},
+ "sexual": [
+  "rape",
+  "statutory rape",
+  "criminal sexual contact",
+  "incest",
+  "commercial sex acts",
+  "involuntary servitude",
+  "prostitution",
+  "purchasing prostitution",
+  "assisting or promoting prostitution",
+  "pornography/obscene material"
+ ],
+ "sexual_categories": [
+  "sex offenses",
+  "sex offenses, nonforcible",
+  "prostitution offenses",
+  "human trafficking offenses",
+  "pornography/obscene material"
+ ],
+ "sexual_words": "(?<![a-z])(rape|sex|sodom|lewd|indecen|obscen|molest|oral cop|penetrat|incest|statutory|fondl|lasciv|prostitut|pimp|pander|pornograph|traffick|peep)",
+ "sexual_why": "The bureau's offence categories 'Sex Offenses' (rape, criminal sexual contact, statutory rape, incest), 'Sex Offenses, Nonforcible', 'Prostitution Offenses' (prostitution, purchasing it, assisting or promoting it), 'Human Trafficking Offenses' (commercial sex acts and involuntary servitude, dropped together, to be safe) and 'Pornography/Obscene Material', the same offence types by name, and any row whose offence type or category names sex or rape. They are dropped before anything is counted, and the run's record never says how many.",
+ "parts": {
+  "morning": "6 to 11",
+  "afternoon": "12 to 17",
+  "evening": "18 to 21",
+  "night": "22 to 5",
+  "not_stated": "an OccurTime of 0 (the file's sign for no time recorded), none, or one that is not a time. OccurTime is a whole number HHMM whose leading zeros are lost: 30 is 00:30 and 930 is 09:30, so a time just after midnight is night, never not stated. The time is the start of the occurrence"
+ },
+ "Unmapped": {
+  "label": "Unmapped",
+  "note": "Every other type, with its count, in the run result. Read on 5 Dec 2026 (35 months, December 2023 to October 2026), the most rows are simple assault (16,808: the map counts aggravated assault only), drug and narcotic violations (3,139) and drug equipment violations (148: the file does not split possession from supply), intimidation (2,341), kidnapping and abduction (235), animal cruelty (162), extortion and blackmail (132), stolen property (94), negligent manslaughter with a vehicle (11) and justifiable homicide (2). Never loaded, never dropped silently."
+ }
+}

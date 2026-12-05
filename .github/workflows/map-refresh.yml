@@ -1,0 +1,587 @@
+# The schedule for the map's fetch jobs. The keys are this repository's Actions secrets (README.md lists their
+# names); no key is ever written in a file.
+#
+# Every action is pinned to the commit of a release (the release is in the comment), and the jobs' one
+# dependency is installed from the committed lockfile with `npm ci`. When a pinned action has a newer
+# release, the developer looks at what changed and moves the pin; nothing moves on its own.
+#
+# Each job runs on the schedule below, uses only the secrets named here, and keeps what it fetched in the
+# private bucket (D21) when the four R2 secrets are set; until then the untouched copies are kept nowhere after a
+# run (see the cache steps below: only the jobs' non-sensitive state is cached). A run that fails turns red, which tells the founders; a run that is skipped because
+# the source has nothing new is green.
+name: map-refresh
+
+on:
+  schedule:
+    # FBI Crime Data Explorer: a daily check; it loads only when the Explorer's refresh date has moved (mid-month).
+    - cron: "17 6 * * *"
+    # The city feeds: daily, a few minutes apart (Seattle, Boston, Dallas, Montréal, San Francisco, Los Angeles,
+    # San Diego, Portland). A city whose source publishes less often (Los Angeles about every two weeks, Portland
+    # once a month) is still asked daily: the job loads only when the source has finished a month it has not loaded.
+    - cron: "41 7 * * *"
+    - cron: "47 7 * * *"
+    - cron: "53 7 * * *"
+    - cron: "59 7 * * *"
+    - cron: "5 8 * * *"
+    - cron: "11 8 * * *"
+    - cron: "17 8 * * *"
+    - cron: "23 8 * * *"
+    # City populations (Census Bureau, yearly files): weekly, after the city feeds.
+    - cron: "43 8 * * 1"
+    # World Bank: weekly (refreshed about once a year).
+    - cron: "23 5 * * 1"
+    # Census Bureau population estimates: monthly (yearly files).
+    - cron: "29 5 1 * *"
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Run one job now"
+        required: true
+        type: choice
+        options:
+          [
+            world-bank,
+            census-population,
+            fbi-states,
+            fbi-agencies,
+            city-seattle,
+            city-boston,
+            city-dallas,
+            city-montreal,
+            city-san-francisco,
+            city-los-angeles,
+            city-san-diego,
+            city-portland,
+            city-population,
+          ]
+      accept_drops:
+        description: "The city jobs only (city-seattle, city-boston, city-dallas, city-montreal, city-san-francisco, city-los-angeles, city-san-diego, city-portland): yes only after looking at the city's data page and finding that the city really removed incidents, to accept a month that would fall to nothing or lose a fifth or more (see the Sleuthr map documentation). Never on for a scheduled run"
+        required: false
+        type: boolean
+        default: false
+      years:
+        description: "fbi-agencies only: the years of Return A to load, like 2024 or 2024,2025 (each year is its own run; leave empty for all five)"
+        required: false
+        type: string
+
+# Nothing in this repository needs write access: the jobs write to the database and the bucket only.
+permissions:
+  contents: read
+
+concurrency:
+  group: map-refresh-${{ github.event.schedule || inputs.job }}
+  cancel-in-progress: false
+
+jobs:
+  # The timeouts come from what the jobs took on the test engine (pglite, a slower stand-in for Supabase's Postgres,
+  # with other work on the machine): the World Bank 3 s a source, the Census 17 s, Seattle's first 36 months 162 s
+  # in all, the FBI states 169 s, and the agencies about 30 minutes for one full year of 3.96 million figures
+  # (estimated from 160 microseconds a figure at 253,440 and 5,000 a call; a full year did not fit in the test
+  # engine's memory, so that one is not measured). A year is loaded in batches of at most 600 agencies, each its
+  # own run: at 600 agencies, worst case, the finish took 29 s and the revisions check 11 s.
+  # Each timeout is several times the measured figure, and the agencies' covers the first load of all five years.
+  world-bank:
+    if: github.event.schedule == '23 5 * * 1' || inputs.job == 'world-bank'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      # The untouched copies of what a job fetches hold exact places, and this repository is public (so are its
+      # Actions caches, which a pull request from a fork can read). So nothing but the job's state is cached: which
+      # month is the newest, when the source last updated, a file's fingerprint. It holds no incident, no place and no
+      # copy. With the four R2 secrets set, the copies (raw/), the state and the result records (runs/) are kept in
+      # the private bucket (D21) and this cache is not used. Without them they are written to the runner's folder
+      # while the job runs and are discarded with it (the Sleuthr map documentation, section 3). A lost cache only makes the
+      # next run a full one, which is safe.
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.temp }}/map-data/state
+          key: map-state-world-bank-${{ github.run_id }}
+          restore-keys: map-state-world-bank-
+      # Installed exactly as the committed lockfile says (package-lock.json), with no install scripts,
+      # and before any step that is given a secret: the service key is set only on the step that runs a job.
+      - run: npm ci --omit=dev --ignore-scripts
+      - run: node run.mjs world-bank --dir "$RUNNER_TEMP/map-data"
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+
+  census-population:
+    if: github.event.schedule == '29 5 1 * *' || inputs.job == 'census-population'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      # The untouched copies of what a job fetches hold exact places, and this repository is public (so are its
+      # Actions caches, which a pull request from a fork can read). So nothing but the job's state is cached: which
+      # month is the newest, when the source last updated, a file's fingerprint. It holds no incident, no place and no
+      # copy. With the four R2 secrets set, the copies (raw/), the state and the result records (runs/) are kept in
+      # the private bucket (D21) and this cache is not used. Without them they are written to the runner's folder
+      # while the job runs and are discarded with it (the Sleuthr map documentation, section 3). A lost cache only makes the
+      # next run a full one, which is safe.
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.temp }}/map-data/state
+          key: map-state-census-population-${{ github.run_id }}
+          restore-keys: map-state-census-population-
+      # Installed exactly as the committed lockfile says (package-lock.json), with no install scripts,
+      # and before any step that is given a secret: the service key is set only on the step that runs a job.
+      - run: npm ci --omit=dev --ignore-scripts
+      - run: node run.mjs census-population --dir "$RUNNER_TEMP/map-data"
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+
+  fbi:
+    if: github.event.schedule == '17 6 * * *' || inputs.job == 'fbi-states' || inputs.job == 'fbi-agencies'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      # The untouched copies of what a job fetches hold exact places, and this repository is public (so are its
+      # Actions caches, which a pull request from a fork can read). So nothing but the job's state is cached: which
+      # month is the newest, when the source last updated, a file's fingerprint. It holds no incident, no place and no
+      # copy. With the four R2 secrets set, the copies (raw/), the state and the result records (runs/) are kept in
+      # the private bucket (D21) and this cache is not used. Without them they are written to the runner's folder
+      # while the job runs and are discarded with it (the Sleuthr map documentation, section 3). A lost cache only makes the
+      # next run a full one, which is safe.
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.temp }}/map-data/state
+          key: map-state-fbi-${{ github.run_id }}
+          restore-keys: map-state-fbi-
+      # Installed exactly as the committed lockfile says (package-lock.json), with no install scripts,
+      # and before any step that is given a secret: the service key is set only on the step that runs a job.
+      - run: npm ci --omit=dev --ignore-scripts
+      # States first, then agencies (counties are worked out from agencies when that run finishes).
+      - run: node run.mjs fbi-states --dir "$RUNNER_TEMP/map-data"
+        if: github.event.schedule == '17 6 * * *' || inputs.job == 'fbi-states'
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          FBI_API_KEY: ${{ secrets.FBI_API_KEY }}
+      # Each year of Return A is its own run: a failed year is run again by itself (Run workflow, fbi-agencies,
+      # the year), and the years already loaded are not read again.
+      # (The years come in through an environment variable, never pasted into the command.)
+      - run: |
+          if [ -n "$YEARS" ]; then
+            node run.mjs fbi-agencies --dir "$RUNNER_TEMP/map-data" --years "$YEARS"
+          else
+            node run.mjs fbi-agencies --dir "$RUNNER_TEMP/map-data"
+          fi
+        if: github.event.schedule == '17 6 * * *' || inputs.job == 'fbi-agencies'
+        env:
+          YEARS: ${{ inputs.years }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          FBI_API_KEY: ${{ secrets.FBI_API_KEY }}
+
+  city-seattle:
+    if: github.event.schedule == '41 7 * * *' || inputs.job == 'city-seattle'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      # The untouched copies of what a job fetches hold exact places, and this repository is public (so are its
+      # Actions caches, which a pull request from a fork can read). So nothing but the job's state is cached: which
+      # month is the newest, when the source last updated, a file's fingerprint. It holds no incident, no place and no
+      # copy. With the four R2 secrets set, the copies (raw/), the state and the result records (runs/) are kept in
+      # the private bucket (D21) and this cache is not used. Without them they are written to the runner's folder
+      # while the job runs and are discarded with it (the Sleuthr map documentation, section 3). A lost cache only makes the
+      # next run a full one, which is safe.
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.temp }}/map-data/state
+          key: map-state-city-seattle-${{ github.run_id }}
+          restore-keys: map-state-city-seattle-
+      # Installed exactly as the committed lockfile says (package-lock.json), with no install scripts,
+      # and before any step that is given a secret: the service key is set only on the step that runs a job.
+      - run: npm ci --omit=dev --ignore-scripts
+      # The accept-drops switch comes in through an environment variable, and only a person pressing Run workflow
+      # can set it: a scheduled run has no inputs, so it is always off there.
+      - run: |
+          if [ "$ACCEPT_DROPS" = "true" ]; then
+            node run.mjs city-seattle --dir "$RUNNER_TEMP/map-data" --accept-drops
+          else
+            node run.mjs city-seattle --dir "$RUNNER_TEMP/map-data"
+          fi
+        env:
+          ACCEPT_DROPS: ${{ inputs.accept_drops }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+
+  city-boston:
+    if: github.event.schedule == '47 7 * * *' || inputs.job == 'city-boston'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      # The untouched copies of what a job fetches hold exact places, and this repository is public (so are its
+      # Actions caches, which a pull request from a fork can read). So nothing but the job's state is cached: which
+      # month is the newest, when the source last updated, a file's fingerprint. It holds no incident, no place and no
+      # copy. With the four R2 secrets set, the copies (raw/), the state and the result records (runs/) are kept in
+      # the private bucket (D21) and this cache is not used. Without them they are written to the runner's folder
+      # while the job runs and are discarded with it (the Sleuthr map documentation, section 3). A lost cache only makes the
+      # next run a full one, which is safe.
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.temp }}/map-data/state
+          key: map-state-city-boston-${{ github.run_id }}
+          restore-keys: map-state-city-boston-
+      # Installed exactly as the committed lockfile says (package-lock.json), with no install scripts,
+      # and before any step that is given a secret: the service key is set only on the step that runs a job.
+      - run: npm ci --omit=dev --ignore-scripts
+      # The accept-drops switch comes in through an environment variable, and only a person pressing Run workflow
+      # can set it: a scheduled run has no inputs, so it is always off there.
+      - run: |
+          if [ "$ACCEPT_DROPS" = "true" ]; then
+            node run.mjs city-boston --dir "$RUNNER_TEMP/map-data" --accept-drops
+          else
+            node run.mjs city-boston --dir "$RUNNER_TEMP/map-data"
+          fi
+        env:
+          ACCEPT_DROPS: ${{ inputs.accept_drops }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+
+  city-dallas:
+    if: github.event.schedule == '53 7 * * *' || inputs.job == 'city-dallas'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      # The untouched copies of what a job fetches hold exact places, and this repository is public (so are its
+      # Actions caches, which a pull request from a fork can read). So nothing but the job's state is cached: which
+      # month is the newest, when the source last updated, a file's fingerprint. It holds no incident, no place and no
+      # copy. With the four R2 secrets set, the copies (raw/), the state and the result records (runs/) are kept in
+      # the private bucket (D21) and this cache is not used. Without them they are written to the runner's folder
+      # while the job runs and are discarded with it (the Sleuthr map documentation, section 3). A lost cache only makes the
+      # next run a full one, which is safe.
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.temp }}/map-data/state
+          key: map-state-city-dallas-${{ github.run_id }}
+          restore-keys: map-state-city-dallas-
+      # Installed exactly as the committed lockfile says (package-lock.json), with no install scripts,
+      # and before any step that is given a secret: the service key is set only on the step that runs a job.
+      - run: npm ci --omit=dev --ignore-scripts
+      # The accept-drops switch comes in through an environment variable, and only a person pressing Run workflow
+      # can set it: a scheduled run has no inputs, so it is always off there.
+      - run: |
+          if [ "$ACCEPT_DROPS" = "true" ]; then
+            node run.mjs city-dallas --dir "$RUNNER_TEMP/map-data" --accept-drops
+          else
+            node run.mjs city-dallas --dir "$RUNNER_TEMP/map-data"
+          fi
+        env:
+          ACCEPT_DROPS: ${{ inputs.accept_drops }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+
+  city-montreal:
+    if: github.event.schedule == '59 7 * * *' || inputs.job == 'city-montreal'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      # The untouched copies of what a job fetches hold exact places, and this repository is public (so are its
+      # Actions caches, which a pull request from a fork can read). So nothing but the job's state is cached: which
+      # month is the newest, when the source last updated, a file's fingerprint. It holds no incident, no place and no
+      # copy. With the four R2 secrets set, the copies (raw/), the state and the result records (runs/) are kept in
+      # the private bucket (D21) and this cache is not used. Without them they are written to the runner's folder
+      # while the job runs and are discarded with it (the Sleuthr map documentation, section 3). A lost cache only makes the
+      # next run a full one, which is safe.
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.temp }}/map-data/state
+          key: map-state-city-montreal-${{ github.run_id }}
+          restore-keys: map-state-city-montreal-
+      # Installed exactly as the committed lockfile says (package-lock.json), with no install scripts,
+      # and before any step that is given a secret: the service key is set only on the step that runs a job.
+      - run: npm ci --omit=dev --ignore-scripts
+      # The accept-drops switch comes in through an environment variable, and only a person pressing Run workflow
+      # can set it: a scheduled run has no inputs, so it is always off there.
+      - run: |
+          if [ "$ACCEPT_DROPS" = "true" ]; then
+            node run.mjs city-montreal --dir "$RUNNER_TEMP/map-data" --accept-drops
+          else
+            node run.mjs city-montreal --dir "$RUNNER_TEMP/map-data"
+          fi
+        env:
+          ACCEPT_DROPS: ${{ inputs.accept_drops }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+
+  city-san-francisco:
+    if: github.event.schedule == '5 8 * * *' || inputs.job == 'city-san-francisco'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      # The untouched copies of what a job fetches hold exact places, and this repository is public (so are its
+      # Actions caches, which a pull request from a fork can read). So nothing but the job's state is cached: which
+      # month is the newest, when the source last updated, a file's fingerprint. It holds no incident, no place and no
+      # copy. With the four R2 secrets set, the copies (raw/), the state and the result records (runs/) are kept in
+      # the private bucket (D21) and this cache is not used. Without them they are written to the runner's folder
+      # while the job runs and are discarded with it (the Sleuthr map documentation, section 3). A lost cache only makes the
+      # next run a full one, which is safe.
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.temp }}/map-data/state
+          key: map-state-city-san-francisco-${{ github.run_id }}
+          restore-keys: map-state-city-san-francisco-
+      # Installed exactly as the committed lockfile says (package-lock.json), with no install scripts,
+      # and before any step that is given a secret: the service key is set only on the step that runs a job.
+      - run: npm ci --omit=dev --ignore-scripts
+      # The accept-drops switch comes in through an environment variable, and only a person pressing Run workflow
+      # can set it: a scheduled run has no inputs, so it is always off there.
+      - run: |
+          if [ "$ACCEPT_DROPS" = "true" ]; then
+            node run.mjs city-san-francisco --dir "$RUNNER_TEMP/map-data" --accept-drops
+          else
+            node run.mjs city-san-francisco --dir "$RUNNER_TEMP/map-data"
+          fi
+        env:
+          ACCEPT_DROPS: ${{ inputs.accept_drops }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+
+  city-los-angeles:
+    if: github.event.schedule == '11 8 * * *' || inputs.job == 'city-los-angeles'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      # The untouched copies of what a job fetches hold exact places, and this repository is public (so are its
+      # Actions caches, which a pull request from a fork can read). So nothing but the job's state is cached: which
+      # month is the newest, when the source last updated, a file's fingerprint. It holds no incident, no place and no
+      # copy. With the four R2 secrets set, the copies (raw/), the state and the result records (runs/) are kept in
+      # the private bucket (D21) and this cache is not used. Without them they are written to the runner's folder
+      # while the job runs and are discarded with it (the Sleuthr map documentation, section 3). A lost cache only makes the
+      # next run a full one, which is safe.
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.temp }}/map-data/state
+          key: map-state-city-los-angeles-${{ github.run_id }}
+          restore-keys: map-state-city-los-angeles-
+      # Installed exactly as the committed lockfile says (package-lock.json), with no install scripts,
+      # and before any step that is given a secret: the service key is set only on the step that runs a job.
+      - run: npm ci --omit=dev --ignore-scripts
+      # The accept-drops switch comes in through an environment variable, and only a person pressing Run workflow
+      # can set it: a scheduled run has no inputs, so it is always off there.
+      - run: |
+          if [ "$ACCEPT_DROPS" = "true" ]; then
+            node run.mjs city-los-angeles --dir "$RUNNER_TEMP/map-data" --accept-drops
+          else
+            node run.mjs city-los-angeles --dir "$RUNNER_TEMP/map-data"
+          fi
+        env:
+          ACCEPT_DROPS: ${{ inputs.accept_drops }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+
+  city-san-diego:
+    if: github.event.schedule == '17 8 * * *' || inputs.job == 'city-san-diego'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      # The untouched copies of what a job fetches hold exact places, and this repository is public (so are its
+      # Actions caches, which a pull request from a fork can read). So nothing but the job's state is cached: which
+      # month is the newest, when the source last updated, a file's fingerprint. It holds no incident, no place and no
+      # copy. With the four R2 secrets set, the copies (raw/), the state and the result records (runs/) are kept in
+      # the private bucket (D21) and this cache is not used. Without them they are written to the runner's folder
+      # while the job runs and are discarded with it (the Sleuthr map documentation, section 3). A lost cache only makes the
+      # next run a full one, which is safe.
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.temp }}/map-data/state
+          key: map-state-city-san-diego-${{ github.run_id }}
+          restore-keys: map-state-city-san-diego-
+      # Installed exactly as the committed lockfile says (package-lock.json), with no install scripts,
+      # and before any step that is given a secret: the service key is set only on the step that runs a job.
+      - run: npm ci --omit=dev --ignore-scripts
+      # The accept-drops switch comes in through an environment variable, and only a person pressing Run workflow
+      # can set it: a scheduled run has no inputs, so it is always off there.
+      - run: |
+          if [ "$ACCEPT_DROPS" = "true" ]; then
+            node run.mjs city-san-diego --dir "$RUNNER_TEMP/map-data" --accept-drops
+          else
+            node run.mjs city-san-diego --dir "$RUNNER_TEMP/map-data"
+          fi
+        env:
+          ACCEPT_DROPS: ${{ inputs.accept_drops }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+
+  city-portland:
+    if: github.event.schedule == '23 8 * * *' || inputs.job == 'city-portland'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      # The untouched copies of what a job fetches hold exact places, and this repository is public (so are its
+      # Actions caches, which a pull request from a fork can read). So nothing but the job's state is cached: which
+      # month is the newest, when the source last updated, a file's fingerprint. It holds no incident, no place and no
+      # copy. With the four R2 secrets set, the copies (raw/), the state and the result records (runs/) are kept in
+      # the private bucket (D21) and this cache is not used. Without them they are written to the runner's folder
+      # while the job runs and are discarded with it (the Sleuthr map documentation, section 3). A lost cache only makes the
+      # next run a full one, which is safe.
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.temp }}/map-data/state
+          key: map-state-city-portland-${{ github.run_id }}
+          restore-keys: map-state-city-portland-
+      # Installed exactly as the committed lockfile says (package-lock.json), with no install scripts,
+      # and before any step that is given a secret: the service key is set only on the step that runs a job.
+      - run: npm ci --omit=dev --ignore-scripts
+      # The accept-drops switch comes in through an environment variable, and only a person pressing Run workflow
+      # can set it: a scheduled run has no inputs, so it is always off there.
+      - run: |
+          if [ "$ACCEPT_DROPS" = "true" ]; then
+            node run.mjs city-portland --dir "$RUNNER_TEMP/map-data" --accept-drops
+          else
+            node run.mjs city-portland --dir "$RUNNER_TEMP/map-data"
+          fi
+        env:
+          ACCEPT_DROPS: ${{ inputs.accept_drops }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+
+  city-population:
+    if: github.event.schedule == '43 8 * * 1' || inputs.job == 'city-population'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      # The untouched copies of what a job fetches hold exact places, and this repository is public (so are its
+      # Actions caches, which a pull request from a fork can read). So nothing but the job's state is cached: which
+      # month is the newest, when the source last updated, a file's fingerprint. It holds no incident, no place and no
+      # copy. With the four R2 secrets set, the copies (raw/), the state and the result records (runs/) are kept in
+      # the private bucket (D21) and this cache is not used. Without them they are written to the runner's folder
+      # while the job runs and are discarded with it (the Sleuthr map documentation, section 3). A lost cache only makes the
+      # next run a full one, which is safe.
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.temp }}/map-data/state
+          key: map-state-city-population-${{ github.run_id }}
+          restore-keys: map-state-city-population-
+      # Installed exactly as the committed lockfile says (package-lock.json), with no install scripts,
+      # and before any step that is given a secret: the service key is set only on the step that runs a job.
+      - run: npm ci --omit=dev --ignore-scripts
+      - run: node run.mjs city-population --dir "$RUNNER_TEMP/map-data"
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}

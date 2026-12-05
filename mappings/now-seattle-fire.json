@@ -1,0 +1,411 @@
+{
+  "_about": "Seattle Fire Department, Real Time Fire 911 Calls (kzjm-xkqj). Every call type the feed used in the 90 days to 2 December 2026, each sent to a kind and a title (the keys of live.titles) or to \"held\" (never shown: an overdose or poisoning, a psychiatric crisis, a violent scene, a firefighter or a casualty in danger, N11). Every medical type is \"medical_aid\", whatever the dispatcher typed. A type not listed here is counted as unmapped by its text and dropped (three are left out on purpose: a test call, a special event, an out-of-service check). Types are matched ignoring capitals and extra spaces. The co-founder reads this list before Now opens.",
+  "types": {
+    "Aid Response": {
+      "kind": "medical",
+      "title": "medical_aid"
+    },
+    "Medic Response": {
+      "kind": "medical",
+      "title": "medical_aid"
+    },
+    "Auto Fire Alarm": {
+      "kind": "fire",
+      "title": "alarm"
+    },
+    "Aid Response Yellow": {
+      "kind": "medical",
+      "title": "medical_aid"
+    },
+    "Illegal Burn": {
+      "kind": "fire",
+      "title": "outdoor_fire"
+    },
+    "MVI - Motor Vehicle Incident": {
+      "kind": "crash",
+      "title": "crash"
+    },
+    "Low Acuity Response": {
+      "kind": "medical",
+      "title": "medical_aid"
+    },
+    "Rescue Elevator": {
+      "kind": "other",
+      "title": "rescue"
+    },
+    "Rubbish Fire": {
+      "kind": "fire",
+      "title": "outdoor_fire"
+    },
+    "Automatic Medical Alarm": {
+      "kind": "medical",
+      "title": "medical_aid"
+    },
+    "Automatic Fire Alarm Resd": {
+      "kind": "fire",
+      "title": "alarm"
+    },
+    "Medic Response- Overdose": "held",
+    "1RED 1 Unit": {
+      "kind": "fire",
+      "title": "fire_call"
+    },
+    "Activated CO Detector": {
+      "kind": "fire",
+      "title": "alarm"
+    },
+    "Alarm Bell": {
+      "kind": "fire",
+      "title": "alarm"
+    },
+    "Medic Response- 7 per Rule": {
+      "kind": "medical",
+      "title": "medical_aid"
+    },
+    "Auto Alarm 1 + 1 + 1": {
+      "kind": "fire",
+      "title": "alarm"
+    },
+    "Natural Gas Odor": {
+      "kind": "fire",
+      "title": "gas_leak"
+    },
+    "Trans to AMR": {
+      "kind": "medical",
+      "title": "medical_aid"
+    },
+    "Medic Response- 6 per Rule": {
+      "kind": "medical",
+      "title": "medical_aid"
+    },
+    "Engine Code Red": {
+      "kind": "fire",
+      "title": "fire_call"
+    },
+    "MVI Freeway": {
+      "kind": "crash",
+      "title": "crash"
+    },
+    "Automatic Fire Alarm False": {
+      "kind": "fire",
+      "title": "alarm"
+    },
+    "Water Job Minor": {
+      "kind": "fire",
+      "title": "fire_call"
+    },
+    "Brush Fire": {
+      "kind": "fire",
+      "title": "outdoor_fire"
+    },
+    "Ladder Code Yellow": {
+      "kind": "fire",
+      "title": "fire_call"
+    },
+    "Scenes Of Violence 7": "held",
+    "2RED - 1 + 1": {
+      "kind": "fire",
+      "title": "fire_call"
+    },
+    "Crisis Center": "held",
+    "Dumpster Fire": {
+      "kind": "fire",
+      "title": "outdoor_fire"
+    },
+    "Ladder Code Red": {
+      "kind": "fire",
+      "title": "fire_call"
+    },
+    "Hang-Up- Aid": {
+      "kind": "medical",
+      "title": "medical_aid"
+    },
+    "Car Fire": {
+      "kind": "fire",
+      "title": "vehicle_fire"
+    },
+    "Fire in Building": {
+      "kind": "fire",
+      "title": "building_fire"
+    },
+    "3RED - 1 +1 + 1": {
+      "kind": "fire",
+      "title": "fire_call"
+    },
+    "Engine Code Yellow": {
+      "kind": "fire",
+      "title": "fire_call"
+    },
+    "Wires Down": {
+      "kind": "fire",
+      "title": "fire_call"
+    },
+    "Single Medic Unit": {
+      "kind": "medical",
+      "title": "medical_aid"
+    },
+    "Rescue Lock In/Out": {
+      "kind": "other",
+      "title": "rescue"
+    },
+    "Low Acuity Referral": {
+      "kind": "medical",
+      "title": "medical_aid"
+    },
+    "Fuel Spill": {
+      "kind": "fire",
+      "title": "hazmat"
+    },
+    "MVI Medic": {
+      "kind": "crash",
+      "title": "crash"
+    },
+    "1YELLOW 1 Unit": {
+      "kind": "fire",
+      "title": "fire_call"
+    },
+    "Car Fire Freeway": {
+      "kind": "fire",
+      "title": "vehicle_fire"
+    },
+    "Bark Fire": {
+      "kind": "fire",
+      "title": "outdoor_fire"
+    },
+    "HazMat Reduced": {
+      "kind": "fire",
+      "title": "hazmat"
+    },
+    "Rescue Extrication": {
+      "kind": "other",
+      "title": "rescue"
+    },
+    "Poison Control": "held",
+    "BC Medic Response- 6 per rule": {
+      "kind": "medical",
+      "title": "medical_aid"
+    },
+    "Marine Service Response": {
+      "kind": "fire",
+      "title": "fire_call"
+    },
+    "Natural Gas Leak": {
+      "kind": "fire",
+      "title": "gas_leak"
+    },
+    "Water Rescue Response": {
+      "kind": "other",
+      "title": "water_rescue"
+    },
+    "4RED - 2 + 1 + 1": {
+      "kind": "fire",
+      "title": "fire_call"
+    },
+    "Encampment Fire": {
+      "kind": "fire",
+      "title": "outdoor_fire"
+    },
+    "Aid Response Freeway": {
+      "kind": "medical",
+      "title": "medical_aid"
+    },
+    "Electrical Problem": {
+      "kind": "fire",
+      "title": "fire_call"
+    },
+    "Scenes Of Violence Aid": "held",
+    "Rescue Standby": {
+      "kind": "other",
+      "title": "rescue"
+    },
+    "COMED Poss Patient": {
+      "kind": "medical",
+      "title": "medical_aid"
+    },
+    "BC Aid Response": {
+      "kind": "medical",
+      "title": "medical_aid"
+    },
+    "Fast Back Up": {
+      "kind": "fire",
+      "title": "fire_call"
+    },
+    "Tranformer Fire": {
+      "kind": "fire",
+      "title": "fire"
+    },
+    "Water Job Major": {
+      "kind": "fire",
+      "title": "fire_call"
+    },
+    "Hang-Up- Fire": {
+      "kind": "fire",
+      "title": "fire_call"
+    },
+    "Energy Response": {
+      "kind": "fire",
+      "title": "fire_call"
+    },
+    "Spill- Non-Hazmat": {
+      "kind": "fire",
+      "title": "fire_call"
+    },
+    "Brush Fire Freeway": {
+      "kind": "fire",
+      "title": "outdoor_fire"
+    },
+    "Natural Gas Leak Major": {
+      "kind": "fire",
+      "title": "gas_leak"
+    },
+    "Food On The Stove": {
+      "kind": "fire",
+      "title": "building_fire"
+    },
+    "Food On The Stove Out": {
+      "kind": "fire",
+      "title": "building_fire"
+    },
+    "Car Fire W/Exp.": {
+      "kind": "fire",
+      "title": "vehicle_fire"
+    },
+    "FIREWATCH": {
+      "kind": "fire",
+      "title": "fire_call"
+    },
+    "MVI Freeway Medic": {
+      "kind": "crash",
+      "title": "crash"
+    },
+    "Scenes Of Violence 14": "held",
+    "Dumpster Fire W/Exp.": {
+      "kind": "fire",
+      "title": "outdoor_fire"
+    },
+    "HAZADV - Hazmat Advised": {
+      "kind": "fire",
+      "title": "hazmat"
+    },
+    "Hazardous Mat- Spill-Leak": {
+      "kind": "fire",
+      "title": "hazmat"
+    },
+    "RV Fire": {
+      "kind": "fire",
+      "title": "vehicle_fire"
+    },
+    "Water Rescue Standby": {
+      "kind": "other",
+      "title": "water_rescue"
+    },
+    "Mutual Aid- Ladder": {
+      "kind": "fire",
+      "title": "fire_call"
+    },
+    "Vessel Sinking On Shore": {
+      "kind": "other",
+      "title": "water_rescue"
+    },
+    "Medic Response- Overdose 14": "held",
+    "Shed Fire": {
+      "kind": "fire",
+      "title": "building_fire"
+    },
+    "Multiple Medic Resp 14 Per": {
+      "kind": "medical",
+      "title": "medical_aid"
+    },
+    "Chimney Fire": {
+      "kind": "fire",
+      "title": "building_fire"
+    },
+    "Rescue Rope": {
+      "kind": "other",
+      "title": "rescue"
+    },
+    "Med Resp- 6 Mem. Rule Freeway": {
+      "kind": "medical",
+      "title": "medical_aid"
+    },
+    "Fire Response Freeway": {
+      "kind": "fire",
+      "title": "fire_call"
+    },
+    "Mutual Aid- Medic": {
+      "kind": "medical",
+      "title": "medical_aid"
+    },
+    "Mutual Aid- Aid": {
+      "kind": "medical",
+      "title": "medical_aid"
+    },
+    "Unk Odor": {
+      "kind": "fire",
+      "title": "fire_call"
+    },
+    "Medic Response Freeway": {
+      "kind": "medical",
+      "title": "medical_aid"
+    },
+    "Tanker Fire": {
+      "kind": "fire",
+      "title": "vehicle_fire"
+    },
+    "Mayday Incident": "held",
+    "Marine Fire On Shore": {
+      "kind": "fire",
+      "title": "outdoor_fire"
+    },
+    "Help the Fire Fighter": "held",
+    "Reduce Resp Opposite Tunnel": {
+      "kind": "fire",
+      "title": "fire_call"
+    },
+    "Tank Farm": {
+      "kind": "fire",
+      "title": "fire_call"
+    },
+    "Tunnel Standby": {
+      "kind": "fire",
+      "title": "fire_call"
+    },
+    "Brush Fire W/Exp.": {
+      "kind": "fire",
+      "title": "outdoor_fire"
+    },
+    "BC Medic Response- 7 per Rule": {
+      "kind": "medical",
+      "title": "medical_aid"
+    },
+    "BC Medic Response": {
+      "kind": "medical",
+      "title": "medical_aid"
+    },
+    "Train Derailment wFireHzmt": {
+      "kind": "fire",
+      "title": "hazmat"
+    },
+    "Mutual Aid- Task Force": {
+      "kind": "fire",
+      "title": "fire_call"
+    },
+    "Vessel Sinking On Water": {
+      "kind": "other",
+      "title": "water_rescue"
+    },
+    "Multiple Casualty Incident": "held",
+    "Rescue Heavy Major": {
+      "kind": "other",
+      "title": "rescue"
+    },
+    "Medic Resp Infectious": {
+      "kind": "medical",
+      "title": "medical_aid"
+    },
+    "Vault Advised": {
+      "kind": "fire",
+      "title": "fire_call"
+    }
+  }
+}

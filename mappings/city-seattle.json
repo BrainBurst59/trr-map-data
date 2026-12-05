@@ -1,0 +1,55 @@
+{
+ "_about": "Hand-kept. How the Seattle Police Department feed becomes the map's offences. `map` is a NIBRS offence code to one of the map's crime types: an offence, or, for an offence that has kinds, one of its kinds. The feed records no weapon, kind of place or kind of vehicle, so those are the 'not stated' kinds, except a firearm shooting the feed flags. `firearm` replaces the kind when the feed's shooting field says a shooting. `sexual` lists the codes the job drops whatever else is true: rape and sexual assault (11A to 11D) and the two non-forcible sex offences (36A, 36B). They are never loaded and never counted in a month. Every other code is Unmapped.",
+ "source": "city-seattle",
+ "city": {
+  "key": "city:seattle",
+  "name": "Seattle",
+  "slug": "seattle",
+  "parent": "us:53033",
+  "note": "King County, Washington. The city's areas are in city-seattle-areas.json."
+ },
+ "map": {
+  "09A": "hom_oth",
+  "120": "rob",
+  "13A": "agg_ns",
+  "200": "arson",
+  "220": "burg_ns",
+  "23A": "th_pocket",
+  "23B": "th_pocket",
+  "23C": "th_shop",
+  "23D": "th_bldg",
+  "23E": "th_oth",
+  "23F": "th_veh",
+  "23G": "th_parts",
+  "23H": "th_oth",
+  "240": "veh_ns",
+  "250": "forg",
+  "26A": "fr_pret",
+  "26B": "fr_card",
+  "26C": "fr_imp",
+  "26D": "fr_welf",
+  "26E": "fr_wire",
+  "26F": "idt",
+  "26G": "fr_hack",
+  "270": "embz",
+  "290": "vand",
+  "510": "brib",
+  "520": "weap"
+ },
+ "firearm": {
+  "09A": "hom_gun",
+  "13A": "agg_gun"
+ },
+ "sexual": ["11A", "11B", "11C", "11D", "36A", "36B"],
+ "parts": {
+  "morning": "6 to 11",
+  "afternoon": "12 to 17",
+  "evening": "18 to 21",
+  "night": "22 to 5",
+  "not_stated": "a time of exactly midnight (the feed's sign for an unknown time: about one record in twelve is stamped 00:00:00, where the hour after holds one in twenty-five), or no time"
+ },
+ "Unmapped": {
+  "label": "Unmapped",
+  "note": "Every other code, with its count, in the run result. Includes simple assault (13B), intimidation (13C), drug offences (35A, 35B: the feed does not split possession from supply), disorderly conduct (90C: the map counts arrests only) and Not Reportable to NIBRS (999). Never loaded, never dropped silently."
+ }
+}

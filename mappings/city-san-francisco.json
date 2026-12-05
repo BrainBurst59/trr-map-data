@@ -1,0 +1,77 @@
+{
+  "_about": "Hand-kept. How the San Francisco Police Department's 'Police Department Incident Reports: 2018 to Present' (data.sfgov.org, wg3w-h783) become the map's offences. The feed has no NIBRS code, so `map` is the department's own subcategory (incident_subcategory, compared trimmed and without regard to capitals) to one of the map's crime types: an offence or, for an offence that has kinds, one of its kinds. The subcategory is used, and not the category, because it is the cleaner of the two (the category is spelled several ways, for example 'Motor Vehicle Theft?', 'Weapons Offence' and 'Weapons Offense'). A row of this feed is one incident code of one report, and a supplement to a report adds rows for the same incident, so the job asks only for the initial reports (report type Initial, Coplogic Initial and Vehicle Initial) in every question it puts. Of those, the dataset's own row number is unique to each row (7,578 rows and 7,578 different row numbers in August 2026, and the same in September to November, on 5 Dec 2026), so each row is counted once; the job asks the source whether that still holds (see city-san-francisco.mjs) and refuses a month where it does not. The row number is only counted, never asked for as data. The feed records no weapon, kind of vehicle or outcome, so every offence with kinds is 'not stated', except where the subcategory itself says the kind of place (burglary) or the kind of theft. `sexual`, `sexual_categories` and `sexual_words` are what the job drops whatever else is true: they are never loaded and never counted in a month. Every other subcategory is Unmapped.",
+  "source": "city-san-francisco",
+  "city": {
+    "key": "city:san-francisco",
+    "name": "San Francisco",
+    "slug": "san-francisco",
+    "parent": "us:06075",
+    "note": "San Francisco, California, which is the same place as San Francisco County. The city's areas are in city-san-francisco-areas.json; an incident the department marks as outside San Francisco (police district 'Out of SF') is counted as outside the city's areas and never loaded."
+  },
+  "map": {
+    "arson": "arson",
+    "aggravated assault": "agg_ns",
+    "burglary - residential": "burg_home",
+    "burglary - hot prowl": "burg_home",
+    "burglary - commercial": "burg_oth",
+    "burglary - other": "burg_oth",
+    "embezzlement": "embz",
+    "forgery and counterfeiting": "forg",
+    "fraud": "fr_ns",
+    "larceny theft - other": "th_oth",
+    "larceny theft - bicycle": "th_oth",
+    "larceny - from vehicle": "th_veh",
+    "theft from vehicle": "th_veh",
+    "larceny theft - shoplifting": "th_shop",
+    "larceny theft - from building": "th_bldg",
+    "larceny theft - pickpocket": "th_pocket",
+    "larceny theft - purse snatch": "th_pocket",
+    "larceny - auto parts": "th_parts",
+    "vandalism": "vand",
+    "motor vehicle theft": "veh_ns",
+    "motor vehicle theft (attempted)": "veh_ns",
+    "robbery - other": "rob",
+    "robbery - commercial": "rob",
+    "robbery - street": "rob",
+    "robbery - carjacking": "rob",
+    "robbery - residential": "rob",
+    "bribery": "brib",
+    "weapons offense": "weap"
+  },
+  "firearm": {},
+  "sexual": [
+    "04144",
+    "04145",
+    "04146",
+    "13030",
+    "13045",
+    "13110",
+    "13111",
+    "13115",
+    "13120",
+    "14021",
+    "14022",
+    "14023",
+    "14024",
+    "19040"
+  ],
+  "sexual_categories": [
+    "rape",
+    "sex offense",
+    "prostitution",
+    "human trafficking"
+  ],
+  "sexual_words": "(?<![a-z])(rape|sex|sodom|lewd|indecen|obscen|molest|oral cop|penetrat|incest|statutory|fondl|lasciv|prostitut|pimp|pander|pornograph|traffick|peep)",
+  "sexual_why": "The department's categories Rape, Sex Offense, Prostitution and every Human Trafficking category; the incident codes that hide in other categories (04144 sexual battery, 04145 and 04146 in Assault; 14021 to 14024, the sex-offender registration codes, which carry no category at all; 13110, 13111, 13115, 13120 and 19040, lewd acts and obscene performances in Prostitution and Disorderly Conduct; 13030 and 13045 in the trafficking categories); and any row whose category, subcategory or description names sex, rape, lewd or indecent acts, obscenity, molestation, sodomy, oral copulation, penetration, incest, statutory offences, fondling, prostitution, pimping or pandering. In the 12 months to 30 Nov 2026 (read 5 Dec 2026) one of these sat under a subcategory the map would otherwise have counted: 04145, 'Assault to Commit Mayhem or Specific Sex Offenses', under Aggravated Assault. When in doubt a row is dropped, so the words are wide. The words also include pornography, trafficking and peeping, and a word counts when it starts where no letter comes before it; an incident code that has lost its leading zeros is read as the same code.",
+  "parts": {
+    "morning": "6 to 11",
+    "afternoon": "12 to 17",
+    "evening": "18 to 21",
+    "night": "22 to 5",
+    "not_stated": "a time of exactly 00:00 (the feed's sign for an unknown time), or no time. The time is the start of the incident (incident_datetime); the feed's report time is never asked for"
+  },
+  "Unmapped": {
+    "label": "Unmapped",
+    "note": "Every other subcategory, with its count, in the run result (a subcategory called 'Other' is listed with its category). Homicide and Manslaughter are Unmapped on purpose: the department withholds reports that involve juveniles and records it marks confidential, which it says often include homicides, so a count of homicides would be wrong and none is shown for San Francisco. Also Unmapped: simple assault, intimidation, drug violations (the feed does not split possession from supply), disorderly conduct, drunkenness, loitering and trespass, stolen property, extortion, kidnapping, liquor laws, gambling, suicide, lost property, warrants, non-criminal reports, missing persons, recovered and impounded vehicles, traffic collisions and arrests, suspicious occurrences, courtesy reports, case closures, fire reports, family and child offences, bad checks and every 'Other'. Never loaded, never dropped silently."
+  }
+}

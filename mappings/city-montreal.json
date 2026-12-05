@@ -1,0 +1,41 @@
+{
+ "_about": "Hand-kept. How the Service de police de la Ville de Montréal's 'Actes criminels' (donnees.montreal.ca, resource c6f482bf-bf0f-4960-8b2f-9982c211addd) become the map's offences. `map` is the dataset's CATEGORIE, written without accents or capitals, to one of the map's crime types. A row of this feed is one event, and when several offences were committed in one event the dataset keeps only the most serious (its own methodology says so), so each row is one recorded event counted once. The dataset has only six categories and says nothing finer, so each offence with kinds is 'not stated'. Mischief (Méfait) is mapped to Vandalism by the co-founder's decision of 1 Dec 2026, although it also covers interfering with the use of property and mischief to data (see its translation). The categories are in French; the map shows its own English type names. `sexual_words` drops any row whose category names a sexual offence, whatever else is true; the dataset has no such category, so nothing is dropped now. Every other category is Unmapped.",
+ "source": "city-montreal",
+ "city": {
+  "key": "city:montreal",
+  "name": "Montréal",
+  "slug": "montreal",
+  "parent": "w:124",
+  "note": "The Service de police de la Ville de Montréal (SPVM) polices the whole agglomeration of Montréal, that is the whole island of Montréal and the small islands around it (Île Bizard and others), which holds 16 cities and boroughs besides the City of Montréal itself. The dataset's methodology says: 'Les données couvrent l'ensemble de l'agglomération de Montréal (e.g toute l'île de Montréal)'. The place is called Montréal and its areas are the cells of that whole territory, from the city's own land-limits file (city-montreal-areas.json). Every incident is placed at an intersection of the street where it happened, never at an address."
+ },
+ "map": {
+  "vol dans / sur vehicule a moteur": "th_ns",
+  "vol de vehicule a moteur": "veh_ns",
+  "mefait": "vand",
+  "introduction": "burg_ns",
+  "vol qualifie": "rob",
+  "vols qualifies": "rob"
+ },
+ "translations": {
+  "Introduction": "Break-in: 'introduction par effraction dans un établissement public ou une résidence privée, vol d'arme à feu dans une résidence' (breaking into a public establishment or a private home, or stealing a firearm from a home). Mapped to Burglary, place not stated, because the category says only 'public establishment or private home' together.",
+  "Vol dans / sur véhicule à moteur": "Theft from or on a motor vehicle: 'vol du contenu d'un véhicule à moteur (voiture, camion, motocyclette, etc.) ou d'une pièce de véhicule (roue, pare-chocs, etc.)' (stealing what is in a vehicle, or a part of one such as a wheel or a bumper). The map has 'Theft from a vehicle' and 'Theft of vehicle parts' as separate kinds and this category holds both, so it is mapped to Theft, kind not stated.",
+  "Vol de véhicule à moteur": "Theft of a motor vehicle: car, truck, motorcycle, snowmobile, tractor with or without a trailer, construction or farm vehicle, all-terrain vehicle. Mapped to Vehicle theft, vehicle not stated, because the kinds of vehicle are given together.",
+  "Méfait": "Mischief: 'graffiti et dommage de biens religieux, de véhicule ou dommage général et tous autres types de méfaits' (graffiti, damage to religious property, to a vehicle or general damage, and all other kinds of mischief). Méfait (mischief) is shown as vandalism by the co-founder's decision of 1 Dec 2026. Under Canadian law it also covers interfering with the use of property and mischief to data.",
+  "Vols qualifiés": "Robbery: theft with violence, of a business, a financial institution, a person, a purse, an armoured vehicle, a vehicle, a firearm, and all other kinds. Mapped to Robbery.",
+  "Infractions entraînant la mort": "Offences causing death: 'meurtre au premier degré, meurtre au deuxième degré, homicide involontaire, infanticide, négligence criminelle, et tous autres types d'infractions entraînant la mort' (first-degree murder, second-degree murder, manslaughter, infanticide, criminal negligence, and all other offences causing death). This is more than murder, so it is not mapped to Homicide: it is Unmapped."
+ },
+ "firearm": {},
+ "sexual": [],
+ "sexual_words": "\\b(viol|viols|agression sexuelle|agressions sexuelles|sexuel|sexuelle|sexuels|sexuelles|inceste|indecence|indecent|exploitation sexuelle|pornographie)\\b",
+ "sexual_why": "The dataset's dictionary lists six categories of event, none of them sexual (a rape or sexual assault is not in the open file), and the 36 months read on 30 Nov 2026 hold only those six. The drop stays so a category that appears later is never loaded.",
+ "shifts": {
+  "jour": "shift_day, 'between 8:01 and 16:00' as the dataset says: 8 am to 4 pm",
+  "soir": "shift_evening, 'between 16:01 and midnight': 4 pm to midnight",
+  "nuit": "shift_night, 'between 0:01 and 8:00': midnight to 8 am",
+  "not_stated": "anything else, or nothing (none in the 36 months read). The dataset gives the date and the shift of the report to the SPVM (DATE is 'la date du signalement de l'événement au SPVM'), not the time of the event"
+ },
+ "Unmapped": {
+  "label": "Unmapped",
+  "note": "Every other category, with its count, in the run result. Today that is 'Infractions entraînant la mort' (offences causing death), which is more than murder. Never loaded, never dropped silently."
+ }
+}

@@ -1,0 +1,68 @@
+{
+  "_about": "Hand-kept. How the Los Angeles Police Department's 'LAPD NIBRS Offenses Dataset' (data.lacity.org, k7nn-b2ep) becomes the map's offences. `map` is the NIBRS offence code (nibr_code) to one of the map's crime types: an offence, or, for an offence that has kinds, one of its kinds. A row of this feed is one NIBRS offence of a case (the dataset's own offence number, uniquenibrno, is unique to each row: 17,558 rows and 17,558 different numbers in October 2026, and the same in every month from January 2025 to October 2026, on 5 Dec 2026), so each row is counted once; the job asks the source whether that still holds (see city-los-angeles.mjs) and refuses a month where it does not. The number is only counted, never asked for as data. The dataset also records the weapon, the kind of place, whether a victim was shot and a set of flags (domestic violence, hate crime, gang, homeless); none of them is asked for, so every offence with kinds is 'not stated'. `sexual` lists the codes the job drops whatever else is true, and `sexual_words` drops any row whose offence description holds one of those words: they are never loaded and never counted in a month. Every other code is Unmapped. The dataset is whole only from January 2025 (the department moved to a new records system in March 2024 and the dataset holds only part of the months before 2025: 264 rows in December 2023, 2,729 in March 2024, 12,037 in August 2024, against about 18,000 a month since January 2025), so the job never asks for an earlier month.",
+  "source": "city-los-angeles",
+  "city": {
+    "key": "city:los-angeles",
+    "name": "Los Angeles",
+    "slug": "los-angeles",
+    "parent": "us:06037",
+    "note": "Los Angeles, California, placed under Los Angeles County. The department's data covers the city's own area, which is wider than a box round the city (it reaches the San Fernando Valley and the harbour). The city's areas are in city-los-angeles-areas.json; a point outside them is counted as outside the city's areas and never loaded."
+  },
+  "map": {
+    "09A": "hom_oth",
+    "120": "rob",
+    "13A": "agg_ns",
+    "200": "arson",
+    "220": "burg_ns",
+    "23A": "th_pocket",
+    "23B": "th_pocket",
+    "23C": "th_shop",
+    "23D": "th_bldg",
+    "23E": "th_oth",
+    "23F": "th_veh",
+    "23G": "th_parts",
+    "23H": "th_oth",
+    "240": "veh_ns",
+    "250": "forg",
+    "26A": "fr_pret",
+    "26B": "fr_card",
+    "26C": "fr_imp",
+    "26D": "fr_welf",
+    "26E": "fr_wire",
+    "26F": "idt",
+    "26G": "fr_hack",
+    "270": "embz",
+    "290": "vand",
+    "510": "brib",
+    "520": "weap"
+  },
+  "firearm": {},
+  "sexual": [
+    "11A",
+    "11B",
+    "11C",
+    "11D",
+    "36A",
+    "36B",
+    "40A",
+    "40B",
+    "40C",
+    "64A",
+    "64B",
+    "370",
+    "90H"
+  ],
+  "sexual_words": "(?<![a-z])(rape|sex|sodom|lewd|indecen|obscen|molest|oral cop|penetrat|incest|statutory|fondl|lasciv|prostitut|pimp|pander|pornograph|traffick|peep)",
+  "sexual_why": "NIBRS 11A to 11D (rape, sodomy, sexual assault with an object, fondling), 36A and 36B (incest and statutory rape), 64A and 64B (human trafficking), 40A to 40C (prostitution) 370 (pornography and obscene material) and, to be safe, 90H (peeping tom), and any row whose offence description names sex, rape, lewd or indecent acts, obscenity, molestation, sodomy, oral copulation, penetration, incest, statutory offences, fondling, prostitution, pimping, pandering, pornography, trafficking or peeping (a word counts when it starts where no letter comes before it). The words are there because the department files some such offences under another code: its 90C is 'annoying telephone call, obscene or threatening' and its 90Z holds sex-offender registration. When in doubt a row is dropped.",
+  "parts": {
+    "morning": "6 to 11",
+    "afternoon": "12 to 17",
+    "evening": "18 to 21",
+    "night": "22 to 5",
+    "not_stated": "a time of exactly 00:00 (the feed's '0000', its sign for an unknown time), or no time. The time is the start of the occurrence (time_occ, hours and minutes written as one four-digit text); the date the offence was reported is never asked for"
+  },
+  "Unmapped": {
+    "label": "Unmapped",
+    "note": "Every other code, with its count, in the run result. Includes simple assault (13B), intimidation and criminal threats (13C), drugs (35A, 35B: the feed does not split possession from supply), disorderly conduct and obscene or threatening telephone calls (90C), all other offences, bench warrants and failure to appear (90Z), trespass (90J), drunk-driving (90D), stolen property (280), kidnapping (100), extortion (210), manslaughter by vehicle (09B) and justifiable homicide (09C), animal cruelty (720), liquor laws (90G), gambling (39A to 39C), custody (90F) and rows with no code. Never loaded, never dropped silently."
+  }
+}

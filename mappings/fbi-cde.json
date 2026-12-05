@@ -1,0 +1,82 @@
+{
+ "_about": "Hand-kept. How the FBI Crime Data Explorer's two kinds of answer become the map's offences, and how an agency is placed in a county. Read from the FBI's own record description for the monthly Return A file ('Ret A Rec Descrip.pdf', LRECL 7385) and checked against the Explorer's API for one agency (Bishop Police Department, 2025: larceny, aggravated assault and its clearances matched month for month). Change a line only by hand.",
+ "source": "fbi-cde",
+ "api": {
+  "base": "https://api.usa.gov/crime/fbi/cde",
+  "offences": {
+   "hom": "homicide",
+   "rape": "rape",
+   "rob": "robbery",
+   "agg": "aggravated-assault",
+   "burg": "burglary",
+   "theft": "larceny",
+   "veh": "motor-vehicle-theft",
+   "arson": "arson"
+  },
+  "note": "State and national figures come from the API, one request per place and offence for any run of months. Each answer carries the counts the agencies reported and the clearances; the job keeps those two and nothing else (not the rates, the populations or the coverage)."
+ },
+ "reta": {
+  "recordLength": 7385,
+  "header": {
+   "ori7": [4, 10],
+   "population": [45, 53],
+   "population2": [60, 68],
+   "population3": [75, 83],
+   "group": [11, 12],
+   "agencyCount": [44, 44]
+  },
+  "month": {
+   "start": 306,
+   "length": 590,
+   "includedIn": [1, 2],
+   "card1Type": 10,
+   "card1PT": 15,
+   "card1": [158, 297],
+   "card2": [298, 437]
+  },
+  "note": "A record is one agency for one year: a header, then twelve months of 590 characters. In each month, card 1 holds 28 five-character counts of offences and card 2 the same 28 counts of offences cleared. A month counts as reported when card 1's type is 5 and the month is not included in another. Counts are written with a sign in the last character: } is 0, J to R are 1 to 9 for a negative number.",
+  "fields": {
+   "hom": 1,
+   "rape": 3,
+   "rob": 6,
+   "agg_gun": 12,
+   "agg_knife": 13,
+   "agg_oth": 14,
+   "agg_hands": 15,
+   "burg": 17,
+   "theft": 21,
+   "veh": 22,
+   "veh_car": 23,
+   "veh_truck": 24,
+   "veh_oth": 25
+  },
+  "kinds": {
+   "agg": ["agg_gun", "agg_knife", "agg_oth", "agg_hands"],
+   "veh": ["veh_car", "veh_truck", "veh_oth"]
+  },
+  "notStated": {
+   "agg": "agg_ns",
+   "veh": "veh_ns"
+  },
+  "notLoaded": {
+   "2": "manslaughter by negligence (not murder and nonnegligent manslaughter)",
+   "4": "rape by force, 5: attempted rape (parts of the rape total)",
+   "7-10": "robbery by weapon (the map has robbery whole)",
+   "11": "assault total (aggravated and simple assault together; the map counts aggravated assault, added up from the weapon columns)",
+   "16": "simple assault",
+   "18-20": "burglary by kind of entry (the map's burglary kinds are homes and other buildings, which this file does not give)",
+   "26-28": "grand total and unused fields",
+   "unfounded": "card 0, offences found to be unfounded"
+  },
+  "arson": "Arson is not in the monthly file. It is loaded for states and the nation from the API, and for no agency or county."
+ },
+ "noResidentTypes": ["University or College", "State Police", "Other State Agency"],
+ "countyAliases": {
+  "_about": "An agency's county text, by state, that does not match a Census county by name. A line is 'ST/FBI TEXT': the five-digit FIPS code, or null when no current county exists. Nothing is guessed.",
+  "AK/VALDEZ-CORDOVA": null
+ },
+ "Unmapped": {
+  "label": "Unmapped",
+  "note": "An agency that cannot be placed in a county is not loaded, and is listed in the run result with the reason and its count of agencies and offences: the FBI gives no county ('NOT SPECIFIED', 'UNMAPPED COUNTY'), or a county name no current county has (Alaska's old Valdez-Cordova area, split in 2019), or the agency reported but is not in the FBI's agency list. A month in which an agency sent only totals loses its aggravated assaults (they cannot be told from simple assault) and the loss is counted. A negative count is not loaded and is counted."
+ }
+}

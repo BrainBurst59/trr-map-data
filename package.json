@@ -1,0 +1,26 @@
+{
+  "name": "trr-map-jobs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Sleuthr map fetch jobs: each reads one public source on a timer, drops everything the map does not show, and loads the rest into the map database, so anyone can check how the figures are made.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "world-bank": "node run.mjs world-bank",
+    "census-population": "node run.mjs census-population",
+    "fbi-states": "node run.mjs fbi-states",
+    "fbi-agencies": "node run.mjs fbi-agencies",
+    "city-seattle": "node run.mjs city-seattle",
+    "city-boston": "node run.mjs city-boston",
+    "city-dallas": "node run.mjs city-dallas",
+    "city-montreal": "node run.mjs city-montreal",
+    "city-san-francisco": "node run.mjs city-san-francisco",
+    "city-los-angeles": "node run.mjs city-los-angeles",
+    "city-san-diego": "node run.mjs city-san-diego",
+    "city-portland": "node run.mjs city-portland",
+    "city-population": "node run.mjs city-population"
+  },
+  "dependencies": {
+    "h3-js": "^4.5.0"
+  }
+}

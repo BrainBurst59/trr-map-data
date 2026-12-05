@@ -1,0 +1,13 @@
+{
+ "_about": "Hand-kept. Which Census Bureau place (SUMLEV 162, the state's FIPS code and the place's) is each city the map has a feed for. The population estimates of a place are the Bureau's yearly 'Annual Estimates of the Resident Population for Incorporated Places'. A city the map has a feed for and this table lacks has no population, and the map shows its counts and its figures per square kilometre only. A city in this table whose feed has not been loaded yet is left out of a run (the job asks the database which cities exist), and is loaded on the first run after it appears. Montréal is not here: the U.S. Census Bureau has no Canadian place, and no open Statistics Canada figure for the area the SPVM covers has been loaded (see the Sleuthr map documentation).",
+ "source": "census-city-population",
+ "cities": {
+  "city:seattle": { "state": "53", "place": "63000", "name": "Seattle city" },
+  "city:boston": { "state": "25", "place": "07000", "name": "Boston city" },
+  "city:dallas": { "state": "48", "place": "19000", "name": "Dallas city" },
+  "city:san-francisco": { "state": "06", "place": "67000", "name": "San Francisco city" },
+  "city:los-angeles": { "state": "06", "place": "44000", "name": "Los Angeles city" },
+  "city:san-diego": { "state": "06", "place": "66000", "name": "San Diego city" },
+  "city:portland": { "state": "41", "place": "59000", "name": "Portland city" }
+ }
+}

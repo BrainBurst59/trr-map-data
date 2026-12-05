@@ -1,0 +1,805 @@
+{
+  "_about": "Seattle Police Department, Call Data (33kz-ixgy), matched on the final call type and the initial one. Every final and initial call type the feed used in the 90 days to 2 December 2026, each sent to a kind and a title (the keys of live.titles) or to \"held\" (never shown: a sexual offence, a death, suicide or self-harm, an overdose, a psychiatric or behavioural crisis, domestic violence, abuse of a child, a violent scene, and any type that describes a person rather than an event, such as a suspicious person, a person with a weapon, a missing or found person, a prowler or a warrant, N11; also a person running from officers, a park exclusion, people loitering over drugs, a standby to keep the peace, a water emergency and a threat to someone's safety, which the co-founder asked to hold on 3 December 2026). A type not listed is counted as unmapped by its text and dropped: the ones left out on purpose are the police's own housekeeping (patrol, premise checks, assigned duty, follow-ups, test calls, officer-initiated stops). A call is held when any of its types is held (so one whose initial type is held never shows because its final type is mild); a call with a type not listed here is counted as unmapped under each unlisted text, and dropped; only a call whose types are all listed is shown, by its final type. Types are matched ignoring capitals and extra spaces. The co-founder read and approved this list on 3 December 2026, with those changes (the prisoner escort type is left out on purpose, and the \"assist public\" type that names neither a welfare check nor a domestic violence order is shown).",
+  "types": {
+    "DISTURBANCE - OTHER": {
+      "kind": "police",
+      "title": "disturbance"
+    },
+    "SUSPICIOUS CIRCUM. - SUSPICIOUS PERSON": "held",
+    "ASSIST PUBLIC - OTHER (NON-SPECIFIED)": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "TRAFFIC - PARKING VIOL (EXCEPT ABANDONED CAR)": {
+      "kind": "police",
+      "title": "traffic_police"
+    },
+    "CRISIS COMPLAINT - GENERAL": "held",
+    "PROWLER - TRESPASS": "held",
+    "TRAFFIC - MV COLLISION INVESTIGATION": {
+      "kind": "police",
+      "title": "traffic_police"
+    },
+    "TRAFFIC - MOVING VIOLATION": {
+      "kind": "police",
+      "title": "traffic_police"
+    },
+    "ASSIST OTHER AGENCY - CITY AGENCY": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "ASSAULTS, OTHER": "held",
+    "DV - ARGUMENTS, DISTURBANCE (NO ARREST)": "held",
+    "SUSPICIOUS CIRCUM. - SUSPICIOUS VEHICLE": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "THEFT - SHOPLIFT": {
+      "kind": "police",
+      "title": "theft_report"
+    },
+    "DV - DOMESTIC VIOL/ASLT (ARREST MANDATORY)": "held",
+    "CCR ONLY - ASSIST THE PUBLIC": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "DISTURBANCE - NOISE": {
+      "kind": "police",
+      "title": "disturbance"
+    },
+    "ASSAULTS - HARASSMENT, THREATS": "held",
+    "THEFT - ALL OTHER": {
+      "kind": "police",
+      "title": "theft_report"
+    },
+    "CCR ONLY - WELFARE CHK, DOWN PERSON, EXCL OD": "held",
+    "NARCOTICS - OTHER": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "TRAFFIC - D.U.I.": {
+      "kind": "police",
+      "title": "traffic_police"
+    },
+    "AUTOMOBILES - AUTO THEFT": {
+      "kind": "police",
+      "title": "theft_report"
+    },
+    "PROPERTY DEST (DAMG)": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "BURGLARY - NON RESIDENTIAL/COMMERCIAL": {
+      "kind": "police",
+      "title": "burglary_report"
+    },
+    "WARRANT SERVICES - FELONY": "held",
+    "MISCHIEF OR NUISANCE - GENERAL": {
+      "kind": "police",
+      "title": "disturbance"
+    },
+    "HAZARDS - HAZARDS": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "AUTOMOBILES - RECOVERY (THEFT)": {
+      "kind": "police",
+      "title": "theft_report"
+    },
+    "THEFT - CAR PROWL": {
+      "kind": "police",
+      "title": "theft_report"
+    },
+    "ASSIST PUBLIC - NO WELFARE CHK OR DV ORDER SERVICE": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "ASSIST PUBLIC - 911 HANG UP, OPEN LINE": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "ASSIST OTHER AGENCY - COUNTY AGENCY": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "SUSPICIOUS CIRCUM. - BUILDING (OPEN DOOR, ETC)": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "ASSAULTS - FIREARM INVOLVED": "held",
+    "WARRANT SERVICES - MISDEMEANOR": "held",
+    "DISTURBANCE - NOISE RESIDENTIAL": {
+      "kind": "police",
+      "title": "disturbance"
+    },
+    "DISTURBANCE - FIGHT": "held",
+    "INTOX & LIQ VIOLS - INTOXICATED PERSON": "held",
+    "PERSON - MISSING PERSON": "held",
+    "CASUALTY,NON-TRAF,NON-CRIM - NON-DRUG RELATED": "held",
+    "WEAPON, PERSON WITH - GUN": "held",
+    "NARCOTICS - DRUG TRAFFIC LOITERING": "held",
+    "BURGLARY - RESIDENTIAL OCCUPIED": {
+      "kind": "police",
+      "title": "burglary_report"
+    },
+    "DV - SERVICE OF COURT ORDER": "held",
+    "PROPERTY - FOUND PROPERTY": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "TRAFFIC - BLOCKING TRAFFIC": {
+      "kind": "police",
+      "title": "traffic_police"
+    },
+    "BURGLARY - RESIDENTIAL, UNOCCUPIED": {
+      "kind": "police",
+      "title": "burglary_report"
+    },
+    "ROBBERY - ARMED": "held",
+    "ALARM-COMM (INC BANK, ATM, SCHOOLS, BSN)": {
+      "kind": "police",
+      "title": "alarm_police"
+    },
+    "DV - DOMESTIC VIOLENCE (ARREST DISCRETIONARY)": "held",
+    "DV - ENFORCE COURT ORDER (ARREST MANDATED)": "held",
+    "AUTOMOBILES - AUTO THEFT & RECOVERY": {
+      "kind": "police",
+      "title": "theft_report"
+    },
+    "ROBBERY - STRONG ARM": "held",
+    "SERVICE - WELFARE CHECK": "held",
+    "FRAUD - FRAUD, INCLUDING BUNCO": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "AUTOMOBILES - LICENSE PLATE(S) THEFT OR LOSS": {
+      "kind": "police",
+      "title": "theft_report"
+    },
+    "TRAFFIC - COMMUNITY TRAFFIC COMPLAINT (CTC)": {
+      "kind": "police",
+      "title": "traffic_police"
+    },
+    "WEAPON,PERSON WITH - OTHER WEAPON": "held",
+    "ASSIST OTHER AGENCY - ROUTINE SERVICE": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "CASUALTY NON-TRAF NON-CRIM - DRUG RELATED (OD)": "held",
+    "ASSIST OTHER AGENCY - STATE AGENCY": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "SEX OFFENSES (NON-RAPE) - FAILURE TO REGISTER": "held",
+    "DRIVE BY SHOOTING - NO INJURIES": "held",
+    "SUSPICIOUS PERSON, VEHICLE, OR INCIDENT": "held",
+    "PROWLER - GENERAL": "held",
+    "RAPE - KNOWN SUSPECT (ACQUAINTANCE)": "held",
+    "CHILD - ABANDONED, ABUSED AND NEGLECTED": "held",
+    "DISTURBANCE": {
+      "kind": "police",
+      "title": "disturbance"
+    },
+    "SEX OFFENSES (NON-RAPE) - LEWD CONDUCT": "held",
+    "ARSON, BOMBS, EXPLO - RECKLESS BURNING": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "SEX OFFENDER - FAILURE TO REGISTER": "held",
+    "TRAFFIC - ASSIST MOTORIST": {
+      "kind": "police",
+      "title": "traffic_police"
+    },
+    "DOWN - CHECK FOR DOWN PERSON": "held",
+    "BURGLARY - UNOCC STRUC ON RESN PROP": {
+      "kind": "police",
+      "title": "burglary_report"
+    },
+    "PROPERTY DEST (DAMG) - GRAFFITI (INCLUDES GANG)": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "CCR ONLY - CARE CRISIS RESPONSE": "held",
+    "RAPE - UNKNOWN SUSPECT (STRANGER)": "held",
+    "MVC - HIT AND RUN": {
+      "kind": "police",
+      "title": "traffic_police"
+    },
+    "ANIMAL COMPLAINT - NOISE,STRAY,BITE": {
+      "kind": "police",
+      "title": "disturbance"
+    },
+    "DV - ASSIST VICTIM BY COURT ORDER": "held",
+    "THEFT - BICYCLE": {
+      "kind": "police",
+      "title": "theft_report"
+    },
+    "PERSON - FOUND PERSON": "held",
+    "HOMICIDE": "held",
+    "ARSON,BOMBS,EXPLO - BOMBS, EXPLO,LARGE FIREWORKS": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "PERSON - RUNAWAY": "held",
+    "TRAFFIC - REFUSE TO STOP (PURSUIT)": "held",
+    "TRAFFIC - TRAFFIC CONTROL (SPECIAL EVENTS)": {
+      "kind": "police",
+      "title": "traffic_police"
+    },
+    "ALARM-RESIDENTIAL PANIC OR DURESS": "held",
+    "VICE - PROSTITUTION": "held",
+    "DV - DOMESTIC THREATS BY PHONE OR WRITING": "held",
+    "CRISIS COMPLAINT - PICK-UP OR TRANSPORT": "held",
+    "ANIMAL COMPLAINT - INJURED,DEAD,DANGEROUS": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "TRESPASS": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "THEFT - AUTO ACCESSORIES": {
+      "kind": "police",
+      "title": "theft_report"
+    },
+    "DISTURBANCE - JUVENILE": "held",
+    "DOA - CASUALTY, DEAD BODY": "held",
+    "SEX OFFENSES (RAPE) - MOLESTING": "held",
+    "FRAUD - FORGERY, BAD CHECKS": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "ARSON, BOMBS, EXPLO - ARSON": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "DISTURBANCE - DV - NO ASLT": "held",
+    "ALARM-COMM ROBB (BANK, PANIC, DURESS)": "held",
+    "ASSAULTS - TELEPHONE, WRITING": "held",
+    "NUISANCE": {
+      "kind": "police",
+      "title": "disturbance"
+    },
+    "PROPERTY - DAMAGE": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "MVC - COLLISION (ALL)": {
+      "kind": "police",
+      "title": "traffic_police"
+    },
+    "SHOTS HEARD - IN PROGRESS": "held",
+    "THREATS (INCLS IN-PERSON/BY PHONE/IN WRITING)": "held",
+    "SHOPLIFT - THEFT": {
+      "kind": "police",
+      "title": "theft_report"
+    },
+    "NARCOTICS - VIOLATIONS (LOITER, USE, SELL, NARS)": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "DV - STANDBY TO ASSURE PEACE": "held",
+    "CHILD - CHILD ENDANGERMENT": "held",
+    "PROWLER - TRESPASS, PARKS EXCLUSION": "held",
+    "ASSIST OTHER AGENCY - FEDERAL AGENCY": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "DUI - DRIVING UNDER INFLUENCE": {
+      "kind": "police",
+      "title": "traffic_police"
+    },
+    "NOISE - GENERAL": {
+      "kind": "police",
+      "title": "disturbance"
+    },
+    "UNKNOWN - COMPLAINT OF UNKNOWN NATURE": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "AUTOMOBILES - ABANDONED CAR": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "ASLT - PERSON SHOT OR SHOT AT": "held",
+    "NARCOTICS - FOUND , RECOVERED NARCOTICS": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "UNKNOWN - ANI/ALI - WRLS PHNS (INCL OPEN LINE)": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "HARBOR - HARBOR CODE VIOLATION": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "PARKING VIOLATION (EXCEPT ABANDONED CAR)": {
+      "kind": "police",
+      "title": "traffic_police"
+    },
+    "ALARM-RESIDENTIAL BURG": {
+      "kind": "police",
+      "title": "alarm_police"
+    },
+    "UNKNOWN - ANI/ALI - LANDLINE (INCLUDES OPEN LINE)": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "SWATTING": "held",
+    "FRAUD": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "SUICIDE - CRITICAL": "held",
+    "PROPERTY - MISSING PROPERTY": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "PERSON IN BEHAVIORAL/EMOTIONAL CRISIS": "held",
+    "ORDER  - SERVICE OF DV COURT ORDER": "held",
+    "ASLT - WITH OR W/O WPNS (NO SHOOTINGS)": "held",
+    "AUTO RECOVERY": {
+      "kind": "police",
+      "title": "theft_report"
+    },
+    "BURG - COMM BURGLARY": {
+      "kind": "police",
+      "title": "burglary_report"
+    },
+    "SUSPICIOUS STOP - OFFICER INITIATED ONVIEW": "held",
+    "ORDER - VIOLATING DV COURT ORDER": "held",
+    "PEACE-STANDBY TO ASSURE (NO COURT ORDR SVC)": "held",
+    "ASSIST SPD": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "ASLT - DV": "held",
+    "OVERDOSE": "held",
+    "HAZ - POTENTIAL THRT TO PHYS SAFETY": "held",
+    "CCR ONLY - SUICIDAL PERSON": "held",
+    "HARBOR - ASSIST BOATER (NON EMERG)": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "NARCOTICS - NARS REPORT": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "TRAFFIC - PEDESTRIAN VIOLATION": {
+      "kind": "police",
+      "title": "traffic_police"
+    },
+    "WARRANT - SEARCH. EXECUTED, SECURED": "held",
+    "ORDER - VIOLATION OF COURT ORDER (NON DV)": "held",
+    "TRAFFIC - STREET RACING/TAKEOVER": {
+      "kind": "police",
+      "title": "traffic_police"
+    },
+    "PROPERTY - FOUND": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "MISSING - CHILD": "held",
+    "HARBOR - DEBRIS, NAVIGATIONAL HAZ": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "ALARM-VEHICLE ALARMS": {
+      "kind": "police",
+      "title": "alarm_police"
+    },
+    "HARBOR - WATER EMERGENCIES": "held",
+    "SHOTS HEARD - DELAY": "held",
+    "KIDNAP - GENERAL": "held",
+    "THEFT (DOES NOT INCLUDE SHOPLIFT OR SVCS)": {
+      "kind": "police",
+      "title": "theft_report"
+    },
+    "INTOX & LIQ VIOLS - ADULTS (VIOLATIONS)": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "ASLT - CRITICAL (NO SHOOTINGS)": "held",
+    "BURN - RECKLESS BURNING": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "CHILD - ABAND, ABUSE, MOLEST, NEGLECT": "held",
+    "MISC MISD AND VIOLS - RECKLESS ENDANGERMENT": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "SUICIDE - SUICIDAL PERSON AND ATTEMPTS": "held",
+    "CCR ONLY - OVERDOSE": "held",
+    "TRAFFIC - BLOCKING ROADWAY": {
+      "kind": "police",
+      "title": "traffic_police"
+    },
+    "WIRES DOWN (PHONE, ELECTRICAL,ETC.)": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "AUTO THEFT - VEH THEFT OR THEFT AND RECOVERY": {
+      "kind": "police",
+      "title": "theft_report"
+    },
+    "HARAS - NO BIAS OR THREATS": "held",
+    "SFD - ASSIST ON FIRE OR MEDIC RESPONSE": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "FIGHT - PHYSICAL (NO WEAPONS)": "held",
+    "TRAFFIC - SCHOOL ZONE ENFORCEMENT": {
+      "kind": "police",
+      "title": "traffic_police"
+    },
+    "ALARM-OTHER (VARDA,PDT,FIRE,LOCAL,METRO,ETC))": {
+      "kind": "police",
+      "title": "alarm_police"
+    },
+    "ALARM - COMM, SILENT/AUD BURG (INCL BANKS)": {
+      "kind": "police",
+      "title": "alarm_police"
+    },
+    "MISSING - (ALZHEIMER, ENDANGERED, ELDERLY)": "held",
+    "EXPLOSION": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "TRAFFIC - ROAD RAGE": {
+      "kind": "police",
+      "title": "traffic_police"
+    },
+    "MISSING - ADULT": "held",
+    "WARRANT - FELONY PICKUP": "held",
+    "DISTURBANCE - DV CRITICAL": "held",
+    "BURG - RESD (INCL UNOCC STRUCTURES ON PROP)": {
+      "kind": "police",
+      "title": "burglary_report"
+    },
+    "ASLT - REPORT FOR PERSON SHOT OR SHOT AT": "held",
+    "HARBOR - WATER NON-EMERGENCIES": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "PROPERTY - FOUND PROPERTY (NON-SPD SIN)": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "LEWD -  (EXPOSING, FLASHING)": "held",
+    "ASLT - DV CRITICAL": "held",
+    "HARBOR - PERSON IN WATER": "held",
+    "NARCOTICS - NARCOTICS WARRANT SERVICE": "held",
+    "ALARM - COMM, HOLD-UP/PANIC (EXCEPT BANKS)": "held",
+    "PROPERTY - FOUND GUN, SHELLCASINGS": "held",
+    "BURG - OCCUPIED RESD": {
+      "kind": "police",
+      "title": "burglary_report"
+    },
+    "RAPE": "held",
+    "THREATS - DV - NO ASSAULT": "held",
+    "TRAFFIC - BICYCLE VIOLATION": {
+      "kind": "police",
+      "title": "traffic_police"
+    },
+    "ASSAULTS - GANG RELATED": "held",
+    "HARBOR - VESSEL, ABANDONED": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "NARCOTICS - MARIJUANA PUBLIC USE(NOT DISPENSARY)": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "HAZ - CRITICAL": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "INTOX & LIQ VIOLS - MINORS (VIOLATIONS)": "held",
+    "FOOT - ELUDING POLICE": "held",
+    "FIREWORKS (NO HAZARD)": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "ANIMAL - INJURED, DEAD HAZARD, OTHER": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "JUVENILE - RUNAWAY PICKUP": "held",
+    "WEAPN - GUN,DEADLY WPN (NO THRTS/ASLT/DIST)": "held",
+    "VICE - OTHER": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "WARRANT - MISD PICKUP": "held",
+    "ANIMAL BITE": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "ALARM - RESIDENTIAL - SILENT/AUD PANIC/DURESS": "held",
+    "KIDNAP - CUSTODIAL INTERFERENCE": "held",
+    "BOMB - THREATS": "held",
+    "VICE - LIQUOR (BUSINESS ESTABLISHMENT)": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "HARBOR - ABANDONED PROPERTY": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "PROPERTY - LOST OR MISSING": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "SUSPICIOUS PACKAGE": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "ALARM - DURESS/PANIC,TAXI/CAR/PRSN - NOT DV": "held",
+    "ABANDONED VEHICLE": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "OPEN - BUILDING, DOOR, ETC.": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "INJURED -  PERSON/INDUSTRIAL ACCIDENT": "held",
+    "ILLEGAL DUMPING": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "HARBOR - WATER DEBRIS, NAVIGATIONAL HAZARDS": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "HARBOR - BOAT ACCIDENT": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "FIGHT - CRITICAL WITH WEAPONS": "held",
+    "ASSIST OTHER AGENCY - EMERGENCY SERVICE": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "VICE - PORNOGRAPHY": "held",
+    "DEMONSTRATIONS": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "AUTO - THEFT/LOSS OF PLATES": {
+      "kind": "police",
+      "title": "theft_report"
+    },
+    "CCR ONLY - NON-OD SUD CALL": "held",
+    "FOUND PERSON": "held",
+    "THEFT OF SERVICES": {
+      "kind": "police",
+      "title": "theft_report"
+    },
+    "PROPERTY - DAMAGE (GUN RELATED)": "held",
+    "URINATING, DEFECATING IN PUBLIC": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "NOISE - ANIMAL (INCLUDES BARKING DOGS)": {
+      "kind": "police",
+      "title": "disturbance"
+    },
+    "ALARM - BANK (HOLD-UP)": "held",
+    "LIQUOR VIOLATIONS - MINOR": "held",
+    "ARSON - REPORT": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "WARRANT - SEARCH. CAUTION (EXCL NARCOTICS)": "held",
+    "DISTURBANCE - GANG RELATED": {
+      "kind": "police",
+      "title": "disturbance"
+    },
+    "TREES DOWN, OBSTRUCTING PUBLIC PROP (NO HAZ)": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "ROBBERY (INCL STRONG ARM)": "held",
+    "CARJACKING - ROBBERY": "held",
+    "CUSTODIAL INTERFERENCE - DV": "held",
+    "DETOX - PICKUP (FIRE / POLICE STANDING BY)": "held",
+    "JUVENILE - RUNAWAY": "held",
+    "TRU - AUTO THEFT": {
+      "kind": "police",
+      "title": "theft_report"
+    },
+    "SFD - ASSIST ON CRITICAL FIRE OR MEDIC RESPONSE": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "ALARM - AUDIBLE AUTOMOBILE (UNOCC/ANTI-THEFT)": {
+      "kind": "police",
+      "title": "alarm_police"
+    },
+    "CHILD - CRITICAL ABAND, ABUSE, MOLEST, NEGLECT": "held",
+    "SEX IN PUBLIC PLACE (INCL MASTURBATION)": "held",
+    "WARRANT PICKUP - FROM OTHER AGENCY": "held",
+    "ASLT - MOLESTED ADULT (GROPED, FONDLED, ETC.)": "held",
+    "UNUSUAL OCCURRENCES": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "BIAS": "held",
+    "TRAF - ELUDING POLICE": "held",
+    "TRAFFIC - BO SIGNALS AND DOWN SIGNS": {
+      "kind": "police",
+      "title": "traffic_police"
+    },
+    "HARBOR - VESSEL, THEFT AND RECOVERY": {
+      "kind": "police",
+      "title": "theft_report"
+    },
+    "ANIMAL - DANGEROUS": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "ALARM - TRACKING ALARM": {
+      "kind": "police",
+      "title": "alarm_police"
+    },
+    "TRU - MVC - HIT AND RUN": {
+      "kind": "police",
+      "title": "traffic_police"
+    },
+    "NARCOTICS - FOUND": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "PARKS VIOLATIONS/CITES (INCLUDES EXCLUSIONS)": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "ALARM - RESIDENTIAL - BURGLARY, SILENT/AUDIBLE": {
+      "kind": "police",
+      "title": "alarm_police"
+    },
+    "TRU - ASLT - MOLESTED ADULT (GROPED, FONDLED, ETC)": "held",
+    "HARBOR - VESSEL, RECOVERY (THEFT)": {
+      "kind": "police",
+      "title": "theft_report"
+    },
+    "LIQUOR VIOLATIONS - ADULT": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "COMMERCIAL SEXUAL EXPLOITATION OF MINORS (CSEC)": "held",
+    "HARBOR - MARINE FIRE": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "ORDER - CRITICAL VIOLATION OF DV COURT ORDER": "held",
+    "ORDER - ASSIST DV VIC W/SRVC OF COURT ORDER": "held",
+    "E.R.T./HOSTAGE": "held",
+    "DV -VULNERABLE ADULT, PHYSICAL ABUSE": "held",
+    "LITTERING": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "MISC MISD AND VIOLS - PARKS EXCLUSION": "held",
+    "CHILD -  LURING": "held",
+    "ABDUCTION - CRITICAL": "held",
+    "DOMESTIC SEX TRAFFICKING": "held",
+    "CARJACKING - IP/JO - ROBBERY": "held",
+    "TRU - THEFT": {
+      "kind": "police",
+      "title": "theft_report"
+    },
+    "ALARM - ATM MACHINE, FREE STANDING": {
+      "kind": "police",
+      "title": "alarm_police"
+    },
+    "ALARM - POLICE FACILITY": {
+      "kind": "police",
+      "title": "alarm_police"
+    },
+    "AWOL - ADULT OR JUVENILE": "held",
+    "BOMB THREATS - CRITICAL": "held",
+    "CHILD - IP/JO - LURING": "held",
+    "DETOX - REQUEST FOR": "held",
+    "FIGHT - WITH WEAPONS": "held",
+    "GAMBLING": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "KNOWN KIDNAPPNG": "held",
+    "LIQUOR VIOLATIONS - BUSINESS": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "NARCOTICS WARRANT SERVICE": "held",
+    "NARCOTICS WARRANT SERVICE - EXECUTED, SECURED": "held",
+    "NORAD - INCIDENTS INV AIRCRAFT (EXCL CRASHES)": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "PANHANDLING, AGGRESSIVE": "held",
+    "PEDESTRIAN VIOLATIONS": {
+      "kind": "police",
+      "title": "traffic_police"
+    },
+    "POWER OUT - POLES AND TRANSFORMERS": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "PUBLIC DISPLAY OF PORNOGRAPHY": "held",
+    "ROBBERY - CRITICAL (INCLUDES STRONG ARM)": "held",
+    "TRU - ASLT - WITH OR W/O WPNS (NO SHOOTINGS)": "held",
+    "TRU - CHILD ABUSED, NEGLECTED": "held",
+    "TRU - COMMERCIAL BURGLARY": {
+      "kind": "police",
+      "title": "burglary_report"
+    },
+    "TRU - DISTURBANCE": {
+      "kind": "police",
+      "title": "disturbance"
+    },
+    "TRU - FRAUD": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "TRU - HARASSMENT": "held",
+    "TRU - ILLEGAL DUMPING": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "TRU - JUVENILE - RUNAWAY": "held",
+    "TRU - LEWD CONDUCT": "held",
+    "TRU - MISSING ADULT": "held",
+    "TRU - NUISANCE": {
+      "kind": "police",
+      "title": "disturbance"
+    },
+    "TRU - PROPERTY DESTRUCTION/DAMAGE": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "TRU - PROPERTY, LOST OR MISSING": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "TRU - RAPE": "held",
+    "TRU - RESIDENTIAL BURGLARY": {
+      "kind": "police",
+      "title": "burglary_report"
+    },
+    "TRU - ROAD RAGE": {
+      "kind": "police",
+      "title": "traffic_police"
+    },
+    "TRU - ROBBERY": "held",
+    "TRU - SEX IN PUBLIC": "held",
+    "TRU - SHOPLIFT": {
+      "kind": "police",
+      "title": "theft_report"
+    },
+    "TRU - SUSPICIOUS CIRCUMSTANCES": {
+      "kind": "police",
+      "title": "police_call"
+    },
+    "TRU - THEFT/LOSS OF PLATES": {
+      "kind": "police",
+      "title": "theft_report"
+    },
+    "TRU - THEFT OF SERVICES": {
+      "kind": "police",
+      "title": "theft_report"
+    },
+    "TRU - THREATS": "held",
+    "TRU - VEHICLE COLLISION": {
+      "kind": "police",
+      "title": "traffic_police"
+    },
+    "WATER FLOODS (BROKEN MAINS/HYDRANTS, NO HAZ)": {
+      "kind": "police",
+      "title": "police_call"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+ "_about": "Hand-kept. How the San Diego Police Department's 'Police NIBRS Crime Offenses' (data.sandiego.gov; the yearly files at seshat.datasd.org) become the map's offences. `map` is the NIBRS offence code (ibr_offense) to one of the map's crime types: an offence, or, for an offence that has kinds, one of its kinds. A row of this feed is one countable offence (the file's own nibrs_uniq is unique to each row: 150,666 rows and 150,666 different values in the 2025 and 2026 files read on 5 Dec 2026), so each row is counted once. The source is a whole file for each year, so the job reads each file once, keeps only the six columns named in COLUMNS (never the case number, the block address, the beat, the neighbourhood or the zip code) and proves each file arrived whole before it loads anything (see city-san-diego.mjs and lib/city-files.mjs). The file holds no weapon, kind of place or kind of vehicle, so every offence with kinds is 'not stated'. `sexual` lists the codes the job drops whatever else is true, and `sexual_words` drops any row whose offence description or code section holds one of those words: they are never loaded and never counted in a month. Every other code is Unmapped.",
+ "source": "city-san-diego",
+ "city": {
+  "key": "city:san-diego",
+  "name": "San Diego",
+  "slug": "san-diego",
+  "parent": "us:06073",
+  "note": "San Diego, California, all in San Diego County. The San Diego Police Department's own area is the city. The city's areas are in city-san-diego-areas.json; an incident with a point outside them is counted as outside the city's areas and never loaded."
+ },
+ "map": {
+  "09A": "hom_oth",
+  "120": "rob",
+  "13A": "agg_ns",
+  "200": "arson",
+  "220": "burg_ns",
+  "23A": "th_pocket",
+  "23B": "th_pocket",
+  "23C": "th_shop",
+  "23D": "th_bldg",
+  "23E": "th_oth",
+  "23F": "th_veh",
+  "23G": "th_parts",
+  "23H": "th_oth",
+  "240": "veh_ns",
+  "250": "forg",
+  "26A": "fr_pret",
+  "26B": "fr_card",
+  "26C": "fr_imp",
+  "26D": "fr_welf",
+  "26E": "fr_wire",
+  "26F": "idt",
+  "26G": "fr_hack",
+  "270": "embz",
+  "290": "vand",
+  "510": "brib",
+  "520": "weap"
+ },
+ "firearm": {},
+ "sexual": [
+  "11A",
+  "11B",
+  "11C",
+  "11D",
+  "36A",
+  "36B",
+  "40A",
+  "40B",
+  "40C",
+  "64A",
+  "64B",
+  "370",
+  "90H"
+ ],
+ "sexual_words": "(?<![a-z])(rape|sex|sodom|lewd|indecen|obscen|molest|oral cop|penetrat|incest|statutory|fondl|lasciv|prostitut|pimp|pander|pornograph|traffick|peep)",
+ "sexual_statutes": "(?<![\\d.])(220|236\\.1|243\\.4|261|261\\.5|262|264\\.1|26[5-7][a-k]?|269|28[5-9][a-z]?|28[89]\\.\\d+|290|290\\.\\d+|311|311\\.\\d+|314|314\\.\\d+|647\\.6|653\\.2[23])(?![\\d.])\\s*(\\([a-z0-9]+\\)\\s*)*PC\\b|(?<![\\d.])647\\s*\\((a|b|i|j)\\)",
+ "sexual_why": "NIBRS 11A to 11D (forcible rape, sodomy, sexual assault with an object, fondling), 36A and 36B (incest and statutory rape), 64A and 64B (human trafficking: commercial sex acts and involuntary servitude), 370 (pornography and obscene material), and, to be safe, 40A to 40C (prostitution, assisting or promoting it, and purchasing it) and 90H (peeping tom). Then, whatever the code: any row whose offence description or code section holds one of the words (sex, rape, lewd or indecent acts, obscenity, molestation, sodomy, oral copulation, penetration, incest, statutory offences, fondling, prostitution, pimping, pandering, pornography, trafficking, peeping; a word counts when it starts where no letter comes before it, so 'SEXUALASSLT' and 'ASLT_SEX_OFF' count and 'Essex' does not), and any row whose code section names a California Penal Code section for a sexual offence (`sexual_statutes`: 220 assault with intent to commit rape and the like, 236.1 trafficking, 243.4 sexual battery, 261 to 269, 285 to 289, 290 registration, 311 and 314, 647(a), (b), (i) and (j), 647.6, 653.22 and 653.23), because the department files some such offences under another code (an assault to commit a sexual offence is an aggravated assault, 13A) and a code section may give the statute without the words. The rules can also catch a row that is not rape; it is dropped too, to be safe. The run's record never says how many were dropped.",
+ "parts": {
+  "morning": "6 to 11",
+  "afternoon": "12 to 17",
+  "evening": "18 to 21",
+  "night": "22 to 5",
+  "not_stated": "every incident: the file records the day an offence occurred (occured_on) and no time of day, so no incident has a part of the day other than 'not stated'. Read on 5 Dec 2026: 237,385 rows in the 36 months from December 2023 to November 2026, none with a time"
+ },
+ "Unmapped": {
+  "label": "Unmapped",
+  "note": "Every other code, with its count, in the run result. Read on 5 Dec 2026 (36 months, December 2023 to November 2026), the most rows are all other offences (90Z, 49,449), simple assault (13B, 21,155), drug and narcotic violations (35A, 13,776) and drug equipment violations (35B, 9,336: the file does not split possession from supply), disorderly conduct (90C: the map counts arrests only), driving under the influence (90D), intimidation (13C), stolen property (280), curfew and loitering (90B), trespass (90J), kidnapping and abduction (100), liquor law violations (90G), extortion (210), animal cruelty (720), betting and wagering (39A), negligent manslaughter (09B), justifiable homicide, family offences, drunkenness and gambling equipment. Never loaded, never dropped silently."
+ }
+}

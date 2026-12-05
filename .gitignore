@@ -1,0 +1,7 @@
+# The folder a job is given with --dir holds what it fetched, and a settings file holds keys. Neither is ever
+# committed here.
+node_modules/
+data/
+map-data/
+.env
+.env.*
