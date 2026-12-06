@@ -18,6 +18,7 @@
     "city-los-angeles": "node run.mjs city-los-angeles",
     "city-san-diego": "node run.mjs city-san-diego",
     "city-portland": "node run.mjs city-portland",
+    "census-places": "node run.mjs census-places",
     "city-population": "node run.mjs city-population"
   },
   "dependencies": {

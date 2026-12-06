@@ -17,6 +17,10 @@ place with a number, and nothing about a sensitive offence.
 `.github/workflows/map-refresh.yml` runs each job on a timer. A person can also run one from the **Actions** tab:
 **map-refresh, Run workflow**, then choose the job.
 
+The city limits job (`census-places`) has no timer: it is run by hand after the Census Bureau publishes a new
+year's boundary files. It loads each city's outline key, its county and the police department matched to it (a
+pointer, never a figure); the matches it cannot make by name are kept by hand in `mappings/agency-places.json`.
+
 ## Running one job on your own computer
 
 Needs Node 22 or newer.
@@ -36,7 +40,7 @@ Never in a file. They are this repository's **Settings, Secrets and variables, A
 
 - `SUPABASE_URL`
 - `SUPABASE_SERVICE_ROLE_KEY`
-- `FBI_API_KEY` (the FBI jobs only)
+- `FBI_API_KEY` (the FBI jobs and the city limits job)
 - `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` (the private bucket that keeps the
   untouched copies; set all four or none: with none, the copies go to the `--dir` folder and are discarded
   with the runner)

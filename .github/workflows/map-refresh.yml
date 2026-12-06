@@ -53,6 +53,7 @@ on:
             city-san-diego,
             city-portland,
             city-population,
+            census-places,
           ]
       accept_drops:
         description: "The city jobs only (city-seattle, city-boston, city-dallas, city-montreal, city-san-francisco, city-los-angeles, city-san-diego, city-portland): yes only after looking at the city's data page and finding that the city really removed incidents, to accept a month that would fall to nothing or lose a fifth or more (see the Sleuthr map documentation). Never on for a scheduled run"
@@ -199,6 +200,38 @@ jobs:
         if: github.event.schedule == '17 6 * * *' || inputs.job == 'fbi-agencies'
         env:
           YEARS: ${{ inputs.years }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          FBI_API_KEY: ${{ secrets.FBI_API_KEY }}
+
+  # The city limits (Census Bureau cartographic boundary files, yearly): by hand only, with Run workflow and
+  # census-places, after the Bureau publishes a new year's files. It needs the FBI's agency list to match each
+  # city's police department, so it is given the FBI key as well.
+  census-places:
+    if: inputs.job == 'census-places'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.temp }}/map-data/state
+          key: map-state-census-places-${{ github.run_id }}
+          restore-keys: map-state-census-places-
+      # Installed exactly as the committed lockfile says (package-lock.json), with no install scripts,
+      # and before any step that is given a secret: the service key is set only on the step that runs a job.
+      - run: npm ci --omit=dev --ignore-scripts
+      - run: node run.mjs census-places --dir "$RUNNER_TEMP/map-data"
+        env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}

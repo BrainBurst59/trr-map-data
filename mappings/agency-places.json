@@ -1,0 +1,89 @@
+{
+  "_about": "Hand-kept (the Sleuthr map documentation, city limits). The census-places job matches a police agency of type City to a city by name and county on its own; this file is the only other way a city gets a match, and the only place that says who polices a city with no department of its own. Each entry in `entries` is about one city in one state, its Census place code `pl:` and seven digits (the state's two and the place's five), and is one of two kinds: a match, { \"place\": \"pl:5363000\", \"agency\": \"ag:WASPD0000\", \"added\": \"2026-12-06\", \"by\": \"co-founder\" }, which lights the city by that agency (the FBI's ORI after `ag:`), whatever the job found by name; or a mark, { \"place\": \"pl:5361115\", \"policedBy\": \"King County Sheriff's Office\", \"added\": \"2026-12-06\", \"by\": \"co-founder\" }, which says the city has no police figures of its own and who polices it, and takes away any match the job found by name; or both, an agency and who polices the city, for a city policed by contract whose figures the FBI publishes under the city's name: it is lit by that agency and says who polices it (the co-founder, 2026-12-06, for King County's twelve contract cities). `added` is the day it was added (YYYY-MM-DD) and `by` who added it (a role, never a member's name). One entry a city. The job refuses a file with an entry it cannot read, and says which entry by its number only. A city crossing a county line carries its agency on every piece; the database takes an agency of the same state.",
+  "entries": [
+    {
+      "place": "pl:5304895",
+      "agency": "ag:WA0172900",
+      "policedBy": "King County Sheriff's Office",
+      "added": "2026-12-06",
+      "by": "co-founder"
+    },
+    {
+      "place": "pl:5308850",
+      "agency": "ag:WA0174100",
+      "policedBy": "King County Sheriff's Office",
+      "added": "2026-12-06",
+      "by": "co-founder"
+    },
+    {
+      "place": "pl:5310215",
+      "agency": "ag:WA0171600",
+      "policedBy": "King County Sheriff's Office",
+      "added": "2026-12-06",
+      "by": "co-founder"
+    },
+    {
+      "place": "pl:5315290",
+      "agency": "ag:WA0174800",
+      "policedBy": "King County Sheriff's Office",
+      "added": "2026-12-06",
+      "by": "co-founder"
+    },
+    {
+      "place": "pl:5335170",
+      "agency": "ag:WA0174900",
+      "policedBy": "King County Sheriff's Office",
+      "added": "2026-12-06",
+      "by": "co-founder"
+    },
+    {
+      "place": "pl:5343150",
+      "agency": "ag:WA0174700",
+      "policedBy": "King County Sheriff's Office",
+      "added": "2026-12-06",
+      "by": "co-founder"
+    },
+    {
+      "place": "pl:5348645",
+      "agency": "ag:WA0174200",
+      "policedBy": "King County Sheriff's Office",
+      "added": "2026-12-06",
+      "by": "co-founder"
+    },
+    {
+      "place": "pl:5361115",
+      "agency": "ag:WA0175000",
+      "policedBy": "King County Sheriff's Office",
+      "added": "2026-12-06",
+      "by": "co-founder"
+    },
+    {
+      "place": "pl:5362288",
+      "agency": "ag:WA0173700",
+      "policedBy": "King County Sheriff's Office",
+      "added": "2026-12-06",
+      "by": "co-founder"
+    },
+    {
+      "place": "pl:5363960",
+      "agency": "ag:WA0174300",
+      "policedBy": "King County Sheriff's Office",
+      "added": "2026-12-06",
+      "by": "co-founder"
+    },
+    {
+      "place": "pl:5364855",
+      "agency": "ag:WA0172700",
+      "policedBy": "King County Sheriff's Office",
+      "added": "2026-12-06",
+      "by": "co-founder"
+    },
+    {
+      "place": "pl:5379590",
+      "agency": "ag:WA0174000",
+      "policedBy": "King County Sheriff's Office",
+      "added": "2026-12-06",
+      "by": "co-founder"
+    }
+  ]
+}

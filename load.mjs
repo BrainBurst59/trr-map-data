@@ -243,6 +243,8 @@ const ALLOWED = {
     "coverage",
   ],
   incidents: ["city", "area", "on", "part", "type", "cleared"],
+  // A city's outline key in one county and the agency matched to it (census-places.mjs): a pointer, no figure.
+  place_outlines: ["key", "county", "name", "agency", "policed_by"],
 };
 
 /** Throws if a row has a field the loaders do not take (a time, an address, a name, a record number). */
@@ -265,6 +267,8 @@ export function assertOnlyAllowedFields(kind, rows) {
  *                   counts: { read, dropped, unmapped }, next }, where `incidents` is
  *                   { city, months: { "2026-09-01": n }, rows } or null.
  *   monthly         true when the source gives monthly figures (it takes part in the newest month).
+ *   extraLoads      [{ kind, rpc }]: rows of a kind of its own the source loads through its own loader (the
+ *                   city limits job's `place_outlines`), from `conv[kind]`, after the figures and before the finish.
  * Returns the result record (also written to the store). Never throws: a failure is a result.
  */
 export async function runSource(
@@ -332,14 +336,18 @@ export async function runSource(
       figures: conv.figures ?? [],
       incidents: conv.incidents?.rows ?? [],
     };
+    const extra = spec.extraLoads ?? [];
+    for (const { kind } of extra) lists[kind] = conv[kind] ?? [];
     // An answer with nothing in it is a failure, whatever the source said. A list that is known to be
     // empty stops the job before a run is opened; one still being read is checked when it ends.
     if (
-      [lists.populations, lists.figures, lists.incidents].every(
+      [lists.populations, lists.figures, lists.incidents, ...extra.map((x) => lists[x.kind])].every(
         (l) => Array.isArray(l) && l.length === 0,
       )
     )
       throw new JobFailure("the source answered, but with nothing to load");
+    for (const { kind } of extra)
+      if (Array.isArray(lists[kind])) assertOnlyAllowedFields(kind, lists[kind]);
     if (Array.isArray(lists.places)) assertOnlyAllowedFields("places", lists.places);
     if (Array.isArray(lists.populations)) assertOnlyAllowedFields("populations", lists.populations);
     if (Array.isArray(lists.figures)) assertOnlyAllowedFields("figures", lists.figures);
@@ -380,7 +388,20 @@ export async function runSource(
         });
       }
     }
-    if (result.loaded.populations + result.loaded.figures + result.loaded.incidents === 0)
+    for (const { kind, rpc } of extra) {
+      result.loaded[kind] = 0;
+      for (const part of pieces(lists[kind])) {
+        assertOnlyAllowedFields(kind, part);
+        result.loaded[kind] += await client.rpc(rpc, { p_run: run, p_rows: part });
+      }
+    }
+    if (
+      result.loaded.populations +
+        result.loaded.figures +
+        result.loaded.incidents +
+        extra.reduce((n, x) => n + result.loaded[x.kind], 0) ===
+      0
+    )
       throw new JobFailure("the source answered, but with nothing to load");
     // The changes to a figure more than three months old: the database keeps every one for the founders and
     // gives back only counts, which are all that is printed or recorded here.

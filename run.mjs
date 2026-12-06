@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // Runs one of the map's fetch jobs (the Sleuthr map documentation):
 //
-//   node run.mjs <job> [--dir <folder>] [--states WY,DE] [--years 2025] [--accept-drops]
+//   node run.mjs <job> [--dir <folder>] [--states WY,DE] [--years 2025] [--accept-drops] [--out <folder>]
 //
 //   job   world-bank | census-population | fbi-states | fbi-agencies | city-seattle | city-boston | city-dallas |
-//         city-montreal | city-san-francisco | city-los-angeles | city-san-diego | city-portland | city-population
+//         city-montreal | city-san-francisco | city-los-angeles | city-san-diego | city-portland | city-population |
+//         census-places
 //   --dir     where the untouched copies, the state and the result records are kept (default ./data).
 //             Used only when no bucket is set up: with all four R2 variables below set, they are kept in the
 //             founders' private bucket (D21) instead and --dir is ignored.
@@ -12,6 +13,7 @@
 //             year is its own run, so run again just the year that failed.
 //   --accept-drops  (the city jobs only) for a founder who has looked at a refusal to load a settled month
 //             that would hold more than 20% fewer incidents than we hold. Never set in the schedule.
+//   --out     (census-places only) a folder for the city outline files, written once the database has taken the run.
 //
 // WHAT IS PRINTED. These logs are public (the jobs' repository is). A line carries a source, a status, how many
 // rows were loaded and changed, the newest month and how many older figures were revised, by kind and by
@@ -45,9 +47,10 @@ const JOBS = {
   "city-los-angeles": async (ctx) => [await (await import("./city-los-angeles.mjs")).run(ctx)],
   "city-san-diego": async (ctx) => [await (await import("./city-san-diego.mjs")).run(ctx)],
   "city-portland": async (ctx) => [await (await import("./city-portland.mjs")).run(ctx)],
+  "census-places": async (ctx) => [await (await import("./census-places.mjs")).run(ctx)],
 };
 
-/** The words after the job's name: --dir, --states, --years. */
+/** The words after the job's name: --dir, --states, --years, --accept-drops, --out. */
 export function parseArgs(argv) {
   const [job, ...rest] = argv;
   const out = { job, dir: "data", only: undefined, years: undefined, allowDrops: false };
@@ -65,6 +68,7 @@ export function parseArgs(argv) {
         .map((y) => Number(y))
         .filter((y) => Number.isInteger(y));
     else if (a === "--accept-drops") out.allowDrops = true;
+    else if (a === "--out") out.outDir = rest[++i];
     else throw new Error(`unexpected argument ${a}`);
   }
   return out;
@@ -113,7 +117,7 @@ async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (!JOBS[args.job]) {
     console.error(
-      `usage: node run.mjs <${Object.keys(JOBS).join(" | ")}> [--dir <folder>] [--states WY,DE] [--years 2025] [--accept-drops]`,
+      `usage: node run.mjs <${Object.keys(JOBS).join(" | ")}> [--dir <folder>] [--states WY,DE] [--years 2025] [--accept-drops] [--out <folder>]`,
     );
     process.exit(2);
   }
@@ -129,6 +133,7 @@ async function main() {
     only: args.only,
     years: args.years,
     allowDrops: args.allowDrops,
+    outDir: args.outDir,
     now: new Date(),
     log: (m) => console.log(m),
   });
