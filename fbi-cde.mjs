@@ -722,8 +722,12 @@ export const agencyYears = (now) => {
   return [y - 4, y - 3, y - 2, y - 1, y];
 };
 
-/** At most this many agencies in a batch: about 160,000 staged figures, which finish in well under 60 s on the test engine. */
-export const BATCH_AGENCIES = 600;
+/**
+ * At most this many agencies in a batch: about 70,000 staged figures. On the live database (6 Dec 2026) a batch of
+ * about 600 agencies took two minutes to finish and refresh, past the API gateway's wait (a 504, while the database
+ * carried on); batches of up to about 250 finished in under a minute.
+ */
+export const BATCH_AGENCIES = 250;
 
 /** The states of a year, in groups of at most `max` agencies (a state of its own that is larger has a group alone). */
 export function planBatches(lists, max = BATCH_AGENCIES) {
